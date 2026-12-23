@@ -52,12 +52,17 @@
       </section>
 
       <!-- 3. 온라인 헌금 / 교무금 / 시주 계좌 원터치 복사 -->
-      <section class="rounded-2xl border border-amber-200 bg-amber-50 p-4 flex items-center justify-between gap-3">
-        <div>
-          <div id="accountTitle" class="text-xs font-bold text-amber-800">온라인 헌금 계좌</div>
-          <div id="accountText" class="text-sm font-extrabold text-slate-900 mt-0.5">농협 301-1234-5678-90</div>
+      <section class="rounded-2xl border border-amber-200 bg-amber-50 p-4 space-y-2">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div id="accountTitle" class="text-xs font-bold text-amber-800">온라인 헌금 계좌</div>
+            <div id="accountText" class="text-sm font-extrabold text-slate-900 mt-0.5">농협 301-1234-5678-90</div>
+          </div>
+          <button onclick="copyAccount()" class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700">계좌 복사</button>
         </div>
-        <button onclick="copyAccount()" class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700">계좌 복사</button>
+        <div id="accountHint" class="text-[11px] font-semibold text-amber-900/80 pt-1.5 border-t border-amber-200/70">
+          ※ 입금 시 '성함+헌금종류'로 적어주세요 (예: 홍길동십일조)
+        </div>
       </section>
 
       <!-- 4. 아이폰(iOS) 홈 화면 추가 안내 & 안드로이드 푸시 허용 -->
@@ -75,17 +80,20 @@
       church: {
         pill: '⛪ 교회 방', bg: 'bg-blue-700', org: '은혜중앙교회', leader: '김은혜 목사',
         videoBadge: '목사님 1분 설교', bulletinBadge: '모바일 주보',
-        accountTitle: '온라인 헌금 계좌', account: '농협 301-1234-5678-90 (예금주: 은혜중앙교회)'
+        accountTitle: '온라인 헌금 계좌', account: '농협 301-1234-5678-90 (예금주: 은혜중앙교회)',
+        accountHint: "※ 입금 시 '성함+헌금종류'로 적어주세요 (예: 홍길동십일조)"
       },
       catholic: {
         pill: '✝️ 성당 방', bg: 'bg-purple-700', org: '명동성당', leader: '이요한 신부',
         videoBadge: '신부님 1분 강론', bulletinBadge: '성당 모바일 주보',
-        accountTitle: '교무금 / 헌금 계좌', account: '국민 001-22-334455 (예금주: 천주교명동성당)'
+        accountTitle: '교무금 / 헌금 계좌', account: '국민 001-22-334455 (예금주: 천주교명동성당)',
+        accountHint: "※ 입금 시 '성함(세례명)+종류'로 적어주세요 (예: 홍길동요한교무금)"
       },
       temple: {
         pill: '🪷 사찰 방', bg: 'bg-amber-700', org: '봉은사', leader: '법명 주지스님',
         videoBadge: '스님 1분 법문', bulletinBadge: '모바일 사찰 소식지',
-        accountTitle: '시주 / 불사 계좌', account: '신한 110-222-333444 (예금주: 봉은사)'
+        accountTitle: '시주 / 불사 계좌', account: '신한 110-222-333444 (예금주: 봉은사)',
+        accountHint: "※ 입금 시 '성함+불사종류'로 적어주세요 (예: 홍길동초하루시주)"
       }
     };
 
@@ -99,6 +107,7 @@
     document.getElementById('videoBadge').textContent = m.videoBadge;
     document.getElementById('bulletinBadge').textContent = m.bulletinBadge;
     document.getElementById('accountTitle').textContent = m.accountTitle;
+    document.getElementById('accountHint').textContent = m.accountHint;
 
     const savedOrg = JSON.parse(localStorage.getItem(`woorishindo_${room}_${orgId}_org`) || 'null');
     document.getElementById('orgName').textContent = savedOrg?.orgName || orgNameParam || m.org;
