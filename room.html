@@ -99,7 +99,26 @@
           <label class="block text-xs font-bold text-slate-600 mb-1">담당자 휴대폰 번호</label>
           <input id="newOrgPhone" type="tel" required class="w-full px-3 py-2.5 border border-slate-200 rounded-xl" placeholder="010-0000-0000" />
         </div>
+        <div>
+          <label id="lblNewPin" class="block text-xs font-bold text-slate-600 mb-1">교회 비밀번호 (관리자 접속용)</label>
+          <input id="newOrgPin" type="password" required minlength="4" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl" placeholder="숫자 4자리 이상 (예: 1234)" />
+        </div>
         <button type="submit" id="regSubmitBtn" class="w-full py-3 rounded-xl bg-blue-700 text-white font-extrabold hover:bg-blue-800">등록 완료 및 전용 방 바로 열기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 관리자 입장 비밀번호 확인 모달 -->
+  <div id="pinModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="pinModalTitle" class="text-lg font-extrabold text-slate-900">관리자 비밀번호 확인</h3>
+        <button onclick="closePinModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <p id="pinModalDesc" class="text-xs text-slate-500">등록 시 설정한 비밀번호를 입력해 주세요.</p>
+      <form onsubmit="verifyPinAndEnter(event)" class="space-y-3">
+        <input id="pinInput" type="password" required class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm" placeholder="비밀번호 입력" />
+        <button type="submit" id="pinSubmitBtn" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-extrabold hover:bg-slate-800">관리자 방 입장</button>
       </form>
     </div>
   </div>
@@ -118,13 +137,14 @@
         listTitle: '등록된 교회 목록', modalTitle: '신규 교회 등록',
         lblOrg: '교회명 (필수)', phOrg: '예: 사랑샘교회',
         lblLeader: '담임목사명 / 담당자', phLeader: '예: 김은혜 목사',
+        lblPin: '교회 비밀번호 (관리자 접속용)',
         f1Title: '큰 글씨 모바일 주보 발송', f1Desc: '주보 이미지/PDF와 공지를 웹푸시로 발송하며 어르신 큰 글씨 모드와 온라인 헌금 계좌 복사를 지원합니다.',
         f2Title: '목사님 1분 설교 동영상', f2Desc: '주중 성도 스마트폰 알림으로 1분 설교 영상을 직접 전송해 터치 즉시 재생됩니다.',
         f3Title: '성도 안심주차 QR 카드', f3Desc: '주일 예배 주차장 이중주차 연락을 성도 개인번호 노출 없이 해결합니다.',
         seeds: [
-          { id: 'church_1', name: '은혜중앙교회', region: '서울 강남구', leader: '김은혜 목사', members: 420 },
-          { id: 'church_2', name: '사랑샘교회', region: '경기 수원시', leader: '박사랑 목사', members: 280 },
-          { id: 'church_3', name: '새소망교회', region: '광주 서구', leader: '이소망 목사', members: 650 }
+          { id: 'church_1', name: '은혜중앙교회', region: '서울 강남구', leader: '김은혜 목사', members: 420, pin: '0000' },
+          { id: 'church_2', name: '사랑샘교회', region: '경기 수원시', leader: '박사랑 목사', members: 280, pin: '0000' },
+          { id: 'church_3', name: '새소망교회', region: '광주 서구', leader: '이소망 목사', members: 650, pin: '0000' }
         ]
       },
       catholic: {
@@ -139,13 +159,14 @@
         listTitle: '등록된 성당 목록', modalTitle: '신규 성당 등록',
         lblOrg: '성당명 (필수)', phOrg: '예: 서초동성당',
         lblLeader: '주임신부명 / 사무장', phLeader: '예: 이요한 신부',
+        lblPin: '성당 비밀번호 (관리자 접속용)',
         f1Title: '큰 글씨 본당 주보 발송', f1Desc: '본당 주보와 미사 안내를 웹푸시로 발송하며 큰 글씨 보기와 교무금/헌금 계좌 복사를 지원합니다.',
         f2Title: '신부님 1분 강론 동영상', f2Desc: '주중 교우 스마트폰 알림으로 1분 강론 영상을 전송해 터치 즉시 재생됩니다.',
         f3Title: '교우 안심주차 QR 카드', f3Desc: '주일 미사 주차장 이중주차 연락을 교우 개인번호 노출 없이 해결합니다.',
         seeds: [
-          { id: 'catholic_1', name: '명동성당', region: '서울 중구', leader: '이요한 신부', members: 890 },
-          { id: 'catholic_2', name: '서초동성당', region: '서울 서초구', leader: '김바오로 신부', members: 510 },
-          { id: 'catholic_3', name: '상무지구성당', region: '광주 서구', leader: '정베드로 신부', members: 340 }
+          { id: 'catholic_1', name: '명동성당', region: '서울 중구', leader: '이요한 신부', members: 890, pin: '0000' },
+          { id: 'catholic_2', name: '서초동성당', region: '서울 서초구', leader: '김바오로 신부', members: 510, pin: '0000' },
+          { id: 'catholic_3', name: '상무지구성당', region: '광주 서구', leader: '정베드로 신부', members: 340, pin: '0000' }
         ]
       },
       temple: {
@@ -160,13 +181,14 @@
         listTitle: '등록된 사찰 목록', modalTitle: '신규 사찰 등록',
         lblOrg: '사찰명 (필수)', phOrg: '예: 봉은사',
         lblLeader: '주지스님명 / 종무실장', phLeader: '예: 법명 주지스님',
+        lblPin: '사찰 비밀번호 (관리자 접속용)',
         f1Title: '큰 글씨 사찰 소식지 발송', f1Desc: '법회 일정과 사찰 소식을 웹푸시로 발송하며 큰 글씨 보기와 시주/불사 계좌 복사를 지원합니다.',
         f2Title: '스님 1분 법문 동영상', f2Desc: '신도 스마트폰 알림으로 스님 1분 법문 영상을 전송해 터치 즉시 재생됩니다.',
         f3Title: '신도 안심주차 QR 카드', f3Desc: '법회·명절 주차장 이중주차 연락을 신도 개인번호 노출 없이 해결합니다.',
         seeds: [
-          { id: 'temple_1', name: '봉은사', region: '서울 강남구', leader: '법명 주지스님', members: 730 },
-          { id: 'temple_2', name: '청계사', region: '경기 의왕시', leader: '지혜 스님', members: 390 },
-          { id: 'temple_3', name: '증심사', region: '광주 동구', leader: '무등 스님', members: 460 }
+          { id: 'temple_1', name: '봉은사', region: '서울 강남구', leader: '법명 주지스님', members: 730, pin: '0000' },
+          { id: 'temple_2', name: '청계사', region: '경기 의왕시', leader: '지혜 스님', members: 390, pin: '0000' },
+          { id: 'temple_3', name: '증심사', region: '광주 동구', leader: '무등 스님', members: 460, pin: '0000' }
         ]
       }
     };
@@ -192,6 +214,7 @@
     document.getElementById('newOrgName').placeholder = d.phOrg;
     document.getElementById('lblNewLeader').textContent = d.lblLeader;
     document.getElementById('newOrgLeader').placeholder = d.phLeader;
+    document.getElementById('lblNewPin').textContent = d.lblPin;
     document.getElementById('regSubmitBtn').className = `w-full py-3 rounded-xl text-white font-extrabold ${d.btnCls}`;
     document.getElementById('f1Title').textContent = d.f1Title;
     document.getElementById('f1Desc').textContent = d.f1Desc;
@@ -225,15 +248,43 @@
             <div class="text-xs text-slate-500 mt-1">${o.leader || '-'} · 수신 ${d.memberTerm} ${(o.members || 0).toLocaleString()}명</div>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <a href="/manager.html?room=${room}&orgId=${encodeURIComponent(o.id)}&orgName=${encodeURIComponent(o.name)}" class="text-center py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">
+            <button type="button" onclick="openPinModal('${o.id}')" class="text-center py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">
               ⚙️ 관리자 입장
-            </a>
+            </button>
             <a href="/join.html?room=${room}&orgId=${encodeURIComponent(o.id)}&orgName=${encodeURIComponent(o.name)}" class="text-center py-2 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100">
               📱 ${d.memberTerm} 화면
             </a>
           </div>
         </div>
       `).join('') : '<div class="col-span-full py-10 text-center text-sm text-slate-400">검색된 단체가 없습니다. 상단 [+ 신규 등록] 버튼으로 바로 등록해 보세요.</div>';
+    }
+
+    let pendingOrg = null;
+    function openPinModal(orgId) {
+      const org = getOrgList().find(x => x.id === orgId);
+      if (!org) return;
+      pendingOrg = org;
+      document.getElementById('pinModalTitle').textContent = `${org.name} 관리자 입장`;
+      document.getElementById('pinModalDesc').textContent = `${d.label} 등록 시 설정한 비밀번호를 입력해 주세요.${!org.pin || org.pin === '0000' ? ' (샘플 체험 비밀번호: 0000)' : ''}`;
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pinInput').focus(), 50);
+    }
+    function closePinModal() {
+      pendingOrg = null;
+      document.getElementById('pinModal').classList.add('hidden');
+    }
+    function verifyPinAndEnter(e) {
+      e.preventDefault();
+      if (!pendingOrg) return;
+      const entered = document.getElementById('pinInput').value.trim();
+      const expected = pendingOrg.pin || '0000';
+      if (entered !== expected) {
+        alert('비밀번호가 일치하지 않습니다.');
+        return;
+      }
+      sessionStorage.setItem(`woorishindo_auth_${pendingOrg.id}`, '1');
+      location.href = `/manager.html?room=${room}&orgId=${encodeURIComponent(pendingOrg.id)}&orgName=${encodeURIComponent(pendingOrg.name)}`;
     }
 
     function openRegModal() { document.getElementById('regModal').classList.remove('hidden'); }
@@ -245,13 +296,15 @@
       const region = document.getElementById('newOrgRegion').value.trim();
       const leader = document.getElementById('newOrgLeader').value.trim();
       const phone = document.getElementById('newOrgPhone').value.trim();
+      const pin = document.getElementById('newOrgPin').value.trim();
       const orgId = `${room}_${Date.now()}`;
 
       const list = getOrgList();
-      const newOrg = { id: orgId, name, region, leader, phone, members: 0 };
+      const newOrg = { id: orgId, name, region, leader, phone, pin, members: 0 };
       list.unshift(newOrg);
       localStorage.setItem(getStorageKey(), JSON.stringify(list));
       localStorage.setItem(`woorishindo_${room}_${orgId}_org`, JSON.stringify({ orgName: name, leader, account: '' }));
+      sessionStorage.setItem(`woorishindo_auth_${orgId}`, '1');
 
       try {
         await fetch('/api/b2b-order', {
