@@ -167,12 +167,12 @@
 
     <!-- 안심주차 QR 및 발송 이력 -->
     <section class="grid md:grid-cols-2 gap-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
         <div class="flex items-center justify-between mb-4">
-          <h3 class="font-extrabold text-slate-900">안심주차 QR 등록 현황</h3>
+          <h3 class="font-extrabold text-slate-900">안심주차 QR 누적 등록 현황</h3>
           <button onclick="addMockMember()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200">+ 테스트 등록</button>
         </div>
-        <div id="memberList" class="divide-y divide-slate-100 text-sm max-h-64 overflow-y-auto"></div>
+        <div id="memberList" class="space-y-3 text-sm"></div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-6">
@@ -449,18 +449,28 @@
     }
 
     function renderMembers() {
-      const members = JSON.parse(localStorage.getItem(getStateKey('members')) || '[]');
-      document.getElementById('memberList').innerHTML = members.map(m => `
-        <div class="py-2.5 flex items-center justify-between">
+      const total = getMemberCount();
+      const androidCnt = Math.round(total * 0.72);
+      const iosCnt = total - androidCnt;
+      document.getElementById('memberList').innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
           <div>
-            <span class="font-bold text-slate-800">${m.name}</span>
+            <div class="text-xs text-slate-500 font-semibold">누적 QR 등록 인원 (개인정보 비공개)</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">${total.toLocaleString()}명</div>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600">${m.qr}</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">${m.push}</span>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">정상 수신 중</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
+            <div class="text-slate-500">안드로이드 웹푸시</div>
+            <div class="text-base font-extrabold text-blue-700 mt-0.5">${androidCnt.toLocaleString()}명</div>
+          </div>
+          <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-100">
+            <div class="text-slate-500">아이폰 홈화면 · 링크</div>
+            <div class="text-base font-extrabold text-purple-700 mt-0.5">${iosCnt.toLocaleString()}명</div>
           </div>
         </div>
-      `).join('');
+      `;
     }
 
     function renderLogs() {
