@@ -18,13 +18,8 @@
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <a id="backToRoomLink" href="/room.html?room=church" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">← 목록으로</a>
-        <a href="/" class="text-lg font-extrabold text-slate-900">우리아파트 안심신도</a>
-        <span id="roomBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">교회 방</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button onclick="switchRoom('church')" id="btn-church" class="room-btn px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold">⛪ 교회 방</button>
-        <button onclick="switchRoom('catholic')" id="btn-catholic" class="room-btn px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold">✝️ 성당 방</button>
-        <button onclick="switchRoom('temple')" id="btn-temple" class="room-btn px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold">🪷 사찰 방</button>
+        <span id="headerOrgTitle" class="text-lg font-extrabold text-slate-900">은혜중앙교회</span>
+        <span id="roomBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">교회 전용</span>
       </div>
       <div class="flex items-center gap-3">
         <div class="text-right">
@@ -236,10 +231,6 @@
       const m = ROOM_META[currentRoom];
       document.getElementById('roomBadge').textContent = m.badge;
       document.getElementById('roomBadge').className = `text-xs font-bold px-2.5 py-1 rounded-full ${m.badgeClass}`;
-      ['church', 'catholic', 'temple'].forEach(r => {
-        const b = document.getElementById('btn-' + r);
-        b.className = 'room-btn px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold ' + (r === currentRoom ? `active-${r}` : 'bg-white text-slate-700');
-      });
 
       document.getElementById('orgNameLabel').textContent = m.orgLabel;
       document.getElementById('leaderLabel').textContent = m.leaderLabel;
@@ -258,6 +249,7 @@
         leader: m.defaultLeader,
         account: m.defaultAccount
       };
+      document.getElementById('headerOrgTitle').textContent = savedOrg.orgName;
       document.getElementById('orgNameInput').value = savedOrg.orgName;
       document.getElementById('leaderInput').value = savedOrg.leader;
       document.getElementById('accountInput').value = savedOrg.account;
