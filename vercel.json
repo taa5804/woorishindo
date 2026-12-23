@@ -6,6 +6,9 @@
     { "source": "/temple", "destination": "/room.html?room=temple" },
     { "source": "/room", "destination": "/room.html" },
     { "source": "/qr-sample", "destination": "/qr-sample.html" },
+    { "source": "/directory", "destination": "/directory.html" },
+    { "source": "/landing/:slug", "destination": "/api/landing?slug=:slug" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/manager", "destination": "/manager.html" },
     { "source": "/join", "destination": "/join.html" },
     { "source": "/admin", "destination": "/admin.html" }
