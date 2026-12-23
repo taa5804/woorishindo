@@ -60,20 +60,7 @@
         <button onclick="copyAccount()" class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700">계좌 복사</button>
       </section>
 
-      <!-- 4. 안심주차 QR 등록 (010 번호 노출 없음) -->
-      <section class="rounded-2xl border border-slate-200 p-5 bg-slate-50 space-y-3">
-        <div>
-          <h3 class="font-extrabold text-slate-900 text-base">🚗 안심주차 QR 등록 (010 비공개)</h3>
-          <p class="text-xs text-slate-500 mt-0.5">내 차량 앞유리 QR 스티커 번호를 등록하면 이중주차 시 안심알림으로 연락됩니다.</p>
-        </div>
-        <input id="qrCodeInput" type="text" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm" placeholder="QR 카드 번호 (예: SHINDO-0042)" />
-        <input id="memberNameInput" type="text" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm" placeholder="성함 (예: 홍길동)" />
-        <input id="memberPhoneInput" type="tel" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm" placeholder="휴대폰 번호 (외부 절대 비공개)" />
-        <button onclick="registerParking()" class="w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800">안심주차 + 알림 수신 등록하기</button>
-        <div id="regDoneMsg" class="hidden text-xs font-bold text-emerald-700 bg-emerald-50 p-3 rounded-xl">등록이 완료되었습니다! 이제 안심주차 알림과 모바일 주보를 받아보실 수 있습니다.</div>
-      </section>
-
-      <!-- 5. 아이폰(iOS) 홈 화면 추가 안내 & 안드로이드 푸시 허용 -->
+      <!-- 4. 아이폰(iOS) 홈 화면 추가 안내 & 안드로이드 푸시 허용 -->
       <section class="rounded-2xl border border-slate-200 p-4 bg-white space-y-2 text-xs text-slate-600">
         <div class="font-bold text-slate-900">📱 알림이 꼭 오게 하려면?</div>
         <div>• <strong>안드로이드(삼성 등):</strong> 아래 [알림 허용하기] 버튼만 누르면 완료됩니다.</div>
@@ -144,13 +131,6 @@
     function copyAccount() {
       navigator.clipboard.writeText(document.getElementById('accountText').textContent);
       alert('계좌번호가 복사되었습니다.');
-    }
-
-    function registerParking() {
-      const name = document.getElementById('memberNameInput').value.trim();
-      const phone = document.getElementById('memberPhoneInput').value.trim();
-      if (!name || !phone) { alert('성함과 휴대폰 번호를 입력해 주세요.'); return; }
-      document.getElementById('regDoneMsg').classList.remove('hidden');
     }
 
     async function requestPush() {
