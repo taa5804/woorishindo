@@ -450,25 +450,13 @@
 
     function renderMembers() {
       const total = getMemberCount();
-      const androidCnt = Math.round(total * 0.72);
-      const iosCnt = total - androidCnt;
       document.getElementById('memberList').innerHTML = `
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
           <div>
-            <div class="text-xs text-slate-500 font-semibold">누적 QR 등록 인원 (개인정보 비공개)</div>
+            <div class="text-xs text-slate-500 font-semibold">누적 QR 등록 인원</div>
             <div class="text-2xl font-extrabold text-slate-900 mt-1">${total.toLocaleString()}명</div>
           </div>
           <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">정상 수신 중</span>
-        </div>
-        <div class="grid grid-cols-2 gap-3 text-xs">
-          <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
-            <div class="text-slate-500">안드로이드 웹푸시</div>
-            <div class="text-base font-extrabold text-blue-700 mt-0.5">${androidCnt.toLocaleString()}명</div>
-          </div>
-          <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-100">
-            <div class="text-slate-500">아이폰 홈화면 · 링크</div>
-            <div class="text-base font-extrabold text-purple-700 mt-0.5">${iosCnt.toLocaleString()}명</div>
-          </div>
         </div>
       `;
     }
