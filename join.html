@@ -24,8 +24,8 @@
     </div>
 
     <div class="px-4 py-5 space-y-5">
-      <!-- 1. 1분 설교/강론/법문 동영상 -->
-      <section class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-900 text-white">
+      <!-- 1. 1분 설교/강론/법문 동영상 (50원 영상 발송 시에만 표시) -->
+      <section id="videoSection" class="hidden rounded-2xl border border-slate-200 overflow-hidden bg-slate-900 text-white">
         <div class="p-4 flex items-center justify-between">
           <div>
             <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-purple-500 text-white" id="videoBadge">목사님 1분 설교</span>
@@ -33,9 +33,7 @@
           </div>
           <span id="videoDate" class="text-[11px] text-slate-400"></span>
         </div>
-        <video id="videoPlayer" controls playsinline class="w-full aspect-video bg-black">
-          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
-        </video>
+        <video id="videoPlayer" controls playsinline class="w-full aspect-video bg-black"></video>
         <div id="videoSummary" class="p-3.5 text-xs text-slate-300 bg-slate-950">오늘 하루도 평안하시길 기도합니다.</div>
       </section>
 
@@ -121,14 +119,14 @@
     }
 
     const savedVideo = JSON.parse(localStorage.getItem(`woorishindo_${room}_${orgId}_latest_video`) || 'null');
-    if (savedVideo) {
+    const lastType = localStorage.getItem(`woorishindo_${room}_${orgId}_last_type`) || 'bulletin';
+    if (savedVideo && savedVideo.url && lastType === 'video') {
+      document.getElementById('videoSection').classList.remove('hidden');
       document.getElementById('videoTitle').textContent = savedVideo.title;
       document.getElementById('videoSummary').textContent = savedVideo.summary;
       document.getElementById('videoDate').textContent = savedVideo.date || '';
-      if (savedVideo.url) {
-        const player = document.getElementById('videoPlayer');
-        player.src = savedVideo.url;
-      }
+      const player = document.getElementById('videoPlayer');
+      player.src = savedVideo.url;
     }
 
     function toggleBigFont() {

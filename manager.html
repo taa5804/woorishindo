@@ -362,6 +362,7 @@
       if (bal < cost) { alert('예치금이 부족합니다. 상단 [예치금 충전]을 먼저 진행해 주세요.'); openChargeModal(); return; }
       localStorage.setItem(getStateKey('balance'), String(bal - cost));
       localStorage.setItem(getStateKey('latest_bulletin'), JSON.stringify({ title, body, date: new Date().toLocaleDateString('ko-KR') }));
+      localStorage.setItem(getStateKey('last_type'), 'bulletin');
       addLog(ROOM_META[currentRoom].bulletinTerm, title, cnt, 20, cost);
       renderBalanceAndCounts();
       alert(`${cnt}명에게 ${ROOM_META[currentRoom].bulletinTerm} 웹푸시를 발송했습니다. (${cost.toLocaleString()}원 차감)`);
@@ -422,11 +423,11 @@
     function sendVideo() {
       const title = document.getElementById('videoTitle').value.trim() || `${ROOM_META[currentRoom].videoTerm}`;
       const fileInput = document.getElementById('videoFile');
-      if (fileInput.files && fileInput.files.length > 0 && !validatedVideoData) {
-        alert('동영상 검사 중이거나 허용 시간(1분 30초)을 초과한 파일입니다.');
+      if (!validatedVideoData) {
+        alert('발송할 동영상 파일(최대 1분 30초)을 먼저 선택해 주세요.');
         return;
       }
-      const url = (validatedVideoData && validatedVideoData.url) || 'https://www.w3schools.com/html/mov_bbb.mp4';
+      const url = validatedVideoData.url;
       const summary = document.getElementById('videoSummary').value.trim() || '오늘의 1분 말씀 영상을 시청하세요.';
       const cnt = getTargetCount('v');
       const cost = cnt * 50;
@@ -434,6 +435,7 @@
       if (bal < cost) { alert('예치금이 부족합니다. 상단 [예치금 충전]을 먼저 진행해 주세요.'); openChargeModal(); return; }
       localStorage.setItem(getStateKey('balance'), String(bal - cost));
       localStorage.setItem(getStateKey('latest_video'), JSON.stringify({ title, url, summary, date: new Date().toLocaleDateString('ko-KR') }));
+      localStorage.setItem(getStateKey('last_type'), 'video');
       addLog(ROOM_META[currentRoom].videoTerm, title, cnt, 50, cost);
       renderBalanceAndCounts();
       alert(`${cnt}명에게 1분 동영상 웹푸시를 발송했습니다. (${cost.toLocaleString()}원 차감)`);
