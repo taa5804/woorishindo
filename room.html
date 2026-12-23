@@ -18,11 +18,12 @@
     </div>
   </header>
 
-  <section id="roomHero" class="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white py-9 px-4 text-center">
-    <div class="max-w-3xl mx-auto">
-      <div id="roomIcon" class="text-4xl mb-2">✝️</div>
-      <h1 id="roomTitle" class="text-3xl font-extrabold mb-2">교회 등록방</h1>
-      <p id="roomSubtitle" class="text-blue-100 text-sm md:text-base">
+  <section id="roomHero" class="relative overflow-hidden bg-slate-900 text-white py-14 px-4 text-center" style="background-size:cover; background-position:center;">
+    <div id="roomHeroOverlay" class="absolute inset-0 bg-blue-950/65"></div>
+    <div class="relative z-10 max-w-3xl mx-auto">
+      <div id="roomIcon" class="text-4xl mb-2 drop-shadow">✝️</div>
+      <h1 id="roomTitle" class="text-3xl md:text-4xl font-extrabold mb-2 drop-shadow">교회 등록방</h1>
+      <p id="roomSubtitle" class="text-blue-100 text-sm md:text-base drop-shadow">
         신규 등록 시 고유 전용 코드가 발급되며, 다른 단체 목록은 외부에 노출되지 않습니다.
       </p>
     </div>
@@ -140,8 +141,9 @@
         label: '교회', prefix: 'CH', memberTerm: '성도',
         badge: '교회 등록방', badgeCls: 'bg-blue-100 text-blue-700',
         btnCls: 'bg-blue-700 hover:bg-blue-800',
-        heroCls: 'bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white py-9 px-4 text-center',
-        subCls: 'text-blue-100 text-sm md:text-base',
+        bannerImg: '/assets/church-banner.jpg',
+        overlayCls: 'absolute inset-0 bg-gradient-to-r from-blue-950/75 via-blue-900/60 to-indigo-950/75',
+        subCls: 'text-blue-100 text-sm md:text-base drop-shadow',
         icon: '✝️', title: '교회 등록방',
         regCardTitle: '신규 교회 등록 (전용 코드 발급)',
         lblOrg: '교회명 (필수)', phOrg: '예: 사랑샘교회',
@@ -161,8 +163,9 @@
         label: '성당', prefix: 'CA', memberTerm: '교우',
         badge: '성당 등록방', badgeCls: 'bg-purple-100 text-purple-700',
         btnCls: 'bg-purple-700 hover:bg-purple-800',
-        heroCls: 'bg-gradient-to-br from-purple-900 via-purple-800 to-fuchsia-900 text-white py-9 px-4 text-center',
-        subCls: 'text-purple-100 text-sm md:text-base',
+        bannerImg: '/assets/catholic-banner.jpg',
+        overlayCls: 'absolute inset-0 bg-gradient-to-r from-purple-950/75 via-purple-900/60 to-fuchsia-950/75',
+        subCls: 'text-purple-100 text-sm md:text-base drop-shadow',
         icon: '⛪', title: '성당 등록방',
         regCardTitle: '신규 성당 등록 (전용 코드 발급)',
         lblOrg: '성당명 (필수)', phOrg: '예: 서초동성당',
@@ -182,8 +185,9 @@
         label: '사찰', prefix: 'TP', memberTerm: '불자(신도)',
         badge: '사찰 등록방', badgeCls: 'bg-amber-100 text-amber-800',
         btnCls: 'bg-amber-700 hover:bg-amber-800',
-        heroCls: 'bg-gradient-to-br from-amber-900 via-amber-800 to-orange-900 text-white py-9 px-4 text-center',
-        subCls: 'text-amber-100 text-sm md:text-base',
+        bannerImg: '/assets/temple-banner.jpg',
+        overlayCls: 'absolute inset-0 bg-gradient-to-r from-amber-950/75 via-amber-900/55 to-orange-950/75',
+        subCls: 'text-amber-100 text-sm md:text-base drop-shadow',
         icon: '☸️', title: '사찰 등록방',
         regCardTitle: '신규 사찰 등록 (전용 코드 발급)',
         lblOrg: '사찰명 (필수)', phOrg: '예: 봉은사',
@@ -208,7 +212,8 @@
     document.title = `우리아파트 안심신도 | ${d.title}`;
     document.getElementById('topBadge').textContent = d.badge;
     document.getElementById('topBadge').className = `text-xs font-extrabold px-3 py-1 rounded-full ${d.badgeCls}`;
-    document.getElementById('roomHero').className = d.heroCls;
+    document.getElementById('roomHero').style.backgroundImage = `url('${d.bannerImg}')`;
+    document.getElementById('roomHeroOverlay').className = d.overlayCls;
     document.getElementById('roomIcon').textContent = d.icon;
     document.getElementById('roomTitle').textContent = d.title;
     document.getElementById('roomSubtitle').className = d.subCls;
