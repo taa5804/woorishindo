@@ -79,18 +79,33 @@
       church: {
         pill: '⛪ 교회 방', bg: 'bg-blue-700', org: '은혜중앙교회', leader: '김은혜 목사',
         videoBadge: '목사님 1분 설교', bulletinBadge: '모바일 주보',
+        sampleVideo: '/assets/church-sample.mp4',
+        sampleVideoTitle: '[1분 설교] 흔들리지 않는 평안',
+        sampleVideoSummary: '요한복음 14장 27절 · 주님의 평안이 가정과 일터에 함께하시길 축복합니다.',
+        defaultBulletinTitle: '금주 주일예배 순서 및 교회 안내',
+        defaultBulletinBody: '1부 예배 09:00 / 2부 예배 11:00\n본문 말씀: 요한복음 14장 27절\n금주 구역 모임 및 새가족 환영 안내입니다.',
         accountTitle: '온라인 헌금 계좌', account: '농협 301-1234-5678-90 (예금주: 은혜중앙교회)',
         accountHint: "※ 입금 시 '성함+헌금종류'로 적어주세요 (예: 홍길동십일조)"
       },
       catholic: {
         pill: '✝️ 성당 방', bg: 'bg-purple-700', org: '명동성당', leader: '이요한 신부',
         videoBadge: '신부님 1분 강론', bulletinBadge: '성당 모바일 주보',
+        sampleVideo: '/assets/catholic-sample.mp4',
+        sampleVideoTitle: '[1분 강론] 일상 속 작은 묵상',
+        sampleVideoSummary: '서로 사랑하고 용서하는 따뜻한 한 주 되시기를 기도합니다.',
+        defaultBulletinTitle: '금주 주일 미사 시간 및 본당 안내',
+        defaultBulletinBody: '주일 미사: 07:00 / 09:00 / 11:00 (교중미사) / 18:00\n평일 미사: 매일 오전 06:30, 저녁 19:00\n고해성사 및 예비신자 교리반 접수 안내입니다.',
         accountTitle: '교무금 / 헌금 계좌', account: '국민 001-22-334455 (예금주: 천주교명동성당)',
         accountHint: "※ 입금 시 '성함(세례명)+종류'로 적어주세요 (예: 홍길동요한교무금)"
       },
       temple: {
         pill: '🪷 사찰 방', bg: 'bg-amber-700', org: '봉은사', leader: '법명 주지스님',
         videoBadge: '스님 1분 법문', bulletinBadge: '모바일 사찰 소식지',
+        sampleVideo: '/assets/temple-sample.mp4',
+        sampleVideoTitle: '[1분 법문] 마음을 비우는 지혜',
+        sampleVideoSummary: '응무소주 이생기심 · 집착을 놓을 때 참된 평안이 찾아옵니다.',
+        defaultBulletinTitle: '금주 법회 일정 및 사찰 소식',
+        defaultBulletinBody: '초하루·보름 대법회: 오전 10:30 대웅전\n금강경 독송 및 사시예불 안내\n연등·인등 기도 및 불사 동참 안내입니다.',
         accountTitle: '시주 / 불사 계좌', account: '신한 110-222-333444 (예금주: 봉은사)',
         accountHint: "※ 입금 시 '성함+불사종류'로 적어주세요 (예: 홍길동초하루시주)"
       }
@@ -114,20 +129,24 @@
     document.getElementById('accountText').textContent = savedOrg?.account || m.account;
 
     const savedBulletin = JSON.parse(localStorage.getItem(`woorishindo_${room}_${orgId}_latest_bulletin`) || 'null');
-    if (savedBulletin) {
-      document.getElementById('bulletinTitle').textContent = savedBulletin.title;
-      document.getElementById('bulletinBody').textContent = savedBulletin.body;
-    }
+    document.getElementById('bulletinTitle').textContent = savedBulletin?.title || m.defaultBulletinTitle;
+    document.getElementById('bulletinBody').textContent = savedBulletin?.body || m.defaultBulletinBody;
 
     const savedVideo = JSON.parse(localStorage.getItem(`woorishindo_${room}_${orgId}_latest_video`) || 'null');
-    const lastType = localStorage.getItem(`woorishindo_${room}_${orgId}_last_type`) || 'bulletin';
+    const lastType = localStorage.getItem(`woorishindo_${room}_${orgId}_last_type`);
+    const isSampleOrg = ['church_1', 'catholic_1', 'temple_1', 'default'].includes(orgId);
+
     if (savedVideo && savedVideo.url && lastType === 'video') {
       document.getElementById('videoSection').classList.remove('hidden');
       document.getElementById('videoTitle').textContent = savedVideo.title;
       document.getElementById('videoSummary').textContent = savedVideo.summary;
       document.getElementById('videoDate').textContent = savedVideo.date || '';
-      const player = document.getElementById('videoPlayer');
-      player.src = savedVideo.url;
+      document.getElementById('videoPlayer').src = savedVideo.url;
+    } else if (isSampleOrg && lastType !== 'bulletin') {
+      document.getElementById('videoSection').classList.remove('hidden');
+      document.getElementById('videoTitle').textContent = m.sampleVideoTitle;
+      document.getElementById('videoSummary').textContent = m.sampleVideoSummary;
+      document.getElementById('videoPlayer').src = m.sampleVideo;
     }
 
     function goBack() {
