@@ -186,13 +186,13 @@
         </div>
         <div class="price-card highlight">
           <h3>안심주차 QR 카드 제작 단가 (부가세 별도)</h3>
-          <div class="price-big">일반형 400원 / 고급형 30·54·88만 원</div>
+          <div class="price-big">일반형 400원 / 고급형 800원 (장당)</div>
           <ul class="price-list">
-            <li>• <b>일반형 (60mm 원형 스티커)</b>: 최소 1,000장 · <b>장당 400원</b> (40만 원~)</li>
-            <li>• <b>고급형 (45×60mm 사각 메탈)</b>:
-              <br>&nbsp;&nbsp;- <b>300장</b>: <b>30만 원</b> (장당 1,000원)
-              <br>&nbsp;&nbsp;- <b>600장</b>: <b>54만 원</b> (장당 900원)
-              <br>&nbsp;&nbsp;- <b>1,100장</b>: <b>88만 원</b> (장당 800원 · 맞춤 인쇄 무료)
+            <li>• <b>일반형 (장당 400원 · 60mm 원형 스티커)</b>:
+              <br>&nbsp;&nbsp;- <b>300장</b>: <b>12만 원</b> / <b>600장</b>: <b>24만 원</b> / <b>1,100장</b>: <b>44만 원</b>
+            </li>
+            <li>• <b>고급형 (장당 800원 · 45×60mm 사각 메탈)</b>:
+              <br>&nbsp;&nbsp;- <b>300장</b>: <b>24만 원</b> / <b>600장</b>: <b>48만 원</b> / <b>1,100장</b>: <b>88만 원</b>
             </li>
           </ul>
         </div>
@@ -227,11 +227,13 @@
           <div class="form-group full">
             <label class="form-label">5. 도입 상품 선택 (부가세 별도)</label>
             <select id="oPkg" class="form-select">
-              <option value="web_only">모바일 소식지(20원) + 1분 영상(50원) 웹푸시 시작 — 초기 충전 100,000원 (VAT 별도)</option>
-              <option value="high_300">고급형 메탈 QR 300장 — 300,000원 (장당 1,000원 · 부가세 별도)</option>
-              <option value="high_600">고급형 메탈 QR 600장 — 540,000원 (장당 900원 · 부가세 별도)</option>
-              <option value="high_1100" selected>고급형 메탈 QR 1,100장 — 880,000원 (장당 800원 · 맞춤 인쇄 무료 · 부가세 별도)</option>
-              <option value="low_1000">일반형 원형 QR 1,000장 — 400,000원 (장당 400원 · 부가세 별도)</option>
+              <option value="web_only">모바일 소식지(20원) + 1분 영상(50원) 웹푸시 시작 — 초기 충전 110,000원 (VAT 포함)</option>
+              <option value="low_300">일반형 QR 300장 (장당 400원) — 120,000원 (부가세 별도)</option>
+              <option value="low_600">일반형 QR 600장 (장당 400원) — 240,000원 (부가세 별도)</option>
+              <option value="low_1100">일반형 QR 1,100장 (장당 400원) — 440,000원 (부가세 별도)</option>
+              <option value="high_300">고급형 메탈 QR 300장 (장당 800원) — 240,000원 (부가세 별도)</option>
+              <option value="high_600">고급형 메탈 QR 600장 (장당 800원) — 480,000원 (부가세 별도)</option>
+              <option value="high_1100" selected>고급형 메탈 QR 1,100장 (장당 800원) — 880,000원 (부가세 별도)</option>
             </select>
           </div>
           <div class="form-group full">
@@ -260,11 +262,13 @@
       const addr = document.getElementById('oAddr').value.trim();
 
       const pkgMap = {
-        web_only: { label: '웹푸시 시작 충전 (10만·VAT별도)', amt: 100000, cards: 0 },
-        high_300: { label: '고급형 300장 (30만·VAT별도)', amt: 300000, cards: 300 },
-        high_600: { label: '고급형 600장 (54만·VAT별도)', amt: 540000, cards: 600 },
-        high_1100: { label: '고급형 1,100장 (88만·VAT별도)', amt: 880000, cards: 1100 },
-        low_1000: { label: '일반형 1,000장 (40만·VAT별도)', amt: 400000, cards: 1000 }
+        web_only: { label: '웹푸시 시작 충전 (11만·VAT포함)', amt: 110000, cards: 0 },
+        low_300: { label: '일반형 300장 (12만·VAT별도)', amt: 120000, cards: 300 },
+        low_600: { label: '일반형 600장 (24만·VAT별도)', amt: 240000, cards: 600 },
+        low_1100: { label: '일반형 1,100장 (44만·VAT별도)', amt: 440000, cards: 1100 },
+        high_300: { label: '고급형 300장 (24만·VAT별도)', amt: 240000, cards: 300 },
+        high_600: { label: '고급형 600장 (48만·VAT별도)', amt: 480000, cards: 600 },
+        high_1100: { label: '고급형 1,100장 (88만·VAT별도)', amt: 880000, cards: 1100 }
       };
       const info = pkgMap[pkg] || pkgMap.high_1100;
       const roomLabel = room === 'church' ? '교회' : (room === 'catholic' ? '성당' : '사찰');
