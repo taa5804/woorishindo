@@ -97,9 +97,21 @@
             <label class="block text-xs font-semibold text-slate-600 mb-1">주보 PDF / 이미지 파일 첨부 (선택)</label>
             <input id="bulletinFile" type="file" accept=".pdf,image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-100 file:font-semibold" />
           </div>
-          <div class="p-3 rounded-xl bg-slate-50 flex items-center justify-between text-xs">
-            <span>예상 차감액 (<span id="bCount">320</span>명 × 20원)</span>
-            <span class="font-extrabold text-blue-700 text-sm" id="bCost">6,400원</span>
+          <div class="p-3 rounded-xl bg-slate-50 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-700">발송 인원 설정</span>
+              <div class="flex items-center gap-2">
+                <select id="bTargetMode" onchange="toggleTargetInput('b')" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold">
+                  <option value="all">전체 발송</option>
+                  <option value="custom">일부 인원 지정</option>
+                </select>
+                <input id="bTargetCount" type="number" min="1" value="100" oninput="renderBalanceAndCounts()" class="hidden w-20 px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold text-right" />
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1 border-t border-slate-200">
+              <span>예상 차감액 (<span id="bCount">320</span>명 × 20원)</span>
+              <span class="font-extrabold text-blue-700 text-sm" id="bCost">6,400원</span>
+            </div>
           </div>
           <button onclick="sendBulletin()" class="w-full py-3 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700">
             <span class="bulletinTerm">모바일 주보</span> 웹푸시 발송하기 (20원/건)
@@ -130,9 +142,21 @@
             <label class="block text-xs font-semibold text-slate-600 mb-1">짧은 묵상 한 줄</label>
             <input id="videoSummary" type="text" class="w-full px-3 py-2 border border-slate-200 rounded-xl" placeholder="예: 오늘 하루도 주님의 은혜 안에서 평안하시길 기도합니다." />
           </div>
-          <div class="p-3 rounded-xl bg-slate-50 flex items-center justify-between text-xs">
-            <span>예상 차감액 (<span id="vCount">320</span>명 × 50원)</span>
-            <span class="font-extrabold text-purple-700 text-sm" id="vCost">16,000원</span>
+          <div class="p-3 rounded-xl bg-slate-50 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-700">발송 인원 설정</span>
+              <div class="flex items-center gap-2">
+                <select id="vTargetMode" onchange="toggleTargetInput('v')" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold">
+                  <option value="all">전체 발송</option>
+                  <option value="custom">일부 인원 지정</option>
+                </select>
+                <input id="vTargetCount" type="number" min="1" value="100" oninput="renderBalanceAndCounts()" class="hidden w-20 px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold text-right" />
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1 border-t border-slate-200">
+              <span>예상 차감액 (<span id="vCount">320</span>명 × 50원)</span>
+              <span class="font-extrabold text-purple-700 text-sm" id="vCost">16,000원</span>
+            </div>
           </div>
           <button onclick="sendVideo()" class="w-full py-3 rounded-xl bg-purple-600 text-white font-bold hover:bg-purple-700">
             <span class="videoTerm">1분 설교 동영상</span> 웹푸시 발송하기 (50원/건)
@@ -289,15 +313,34 @@
     function getBalance() { return Number(localStorage.getItem(getStateKey('balance')) || 0); }
     function getMemberCount() { return 320 + JSON.parse(localStorage.getItem(getStateKey('members')) || '[]').length - 3; }
 
+    function toggleTargetInput(prefix) {
+      const mode = document.getElementById(prefix + 'TargetMode').value;
+      const input = document.getElementById(prefix + 'TargetCount');
+      input.classList.toggle('hidden', mode !== 'custom');
+      renderBalanceAndCounts();
+    }
+
+    function getTargetCount(prefix) {
+      const total = getMemberCount();
+      const mode = document.getElementById(prefix + 'TargetMode').value;
+      if (mode !== 'custom') return total;
+      const raw = Number(document.getElementById(prefix + 'TargetCount').value || 0);
+      return Math.max(1, Math.min(total, raw));
+    }
+
     function renderBalanceAndCounts() {
       const bal = getBalance();
-      const cnt = getMemberCount();
+      const total = getMemberCount();
+      const bCnt = getTargetCount('b');
+      const vCnt = getTargetCount('v');
       document.getElementById('balanceDisplay').textContent = bal.toLocaleString() + '원';
-      document.getElementById('activeMemberCount').textContent = cnt.toLocaleString();
-      document.getElementById('bCount').textContent = cnt.toLocaleString();
-      document.getElementById('vCount').textContent = cnt.toLocaleString();
-      document.getElementById('bCost').textContent = (cnt * 20).toLocaleString() + '원';
-      document.getElementById('vCost').textContent = (cnt * 50).toLocaleString() + '원';
+      document.getElementById('activeMemberCount').textContent = total.toLocaleString();
+      document.getElementById('bTargetCount').max = total;
+      document.getElementById('vTargetCount').max = total;
+      document.getElementById('bCount').textContent = bCnt.toLocaleString();
+      document.getElementById('vCount').textContent = vCnt.toLocaleString();
+      document.getElementById('bCost').textContent = (bCnt * 20).toLocaleString() + '원';
+      document.getElementById('vCost').textContent = (vCnt * 50).toLocaleString() + '원';
     }
 
     function addLog(type, title, count, unitPrice, total) {
@@ -313,7 +356,7 @@
     function sendBulletin() {
       const title = document.getElementById('bulletinTitle').value.trim() || `${ROOM_META[currentRoom].bulletinTerm} 안내`;
       const body = document.getElementById('bulletinBody').value.trim() || '이번 주 예배/법회 안내 및 주요 일정을 확인하세요.';
-      const cnt = getMemberCount();
+      const cnt = getTargetCount('b');
       const cost = cnt * 20;
       const bal = getBalance();
       if (bal < cost) { alert('예치금이 부족합니다. 상단 [예치금 충전]을 먼저 진행해 주세요.'); openChargeModal(); return; }
@@ -385,7 +428,7 @@
       }
       const url = (validatedVideoData && validatedVideoData.url) || 'https://www.w3schools.com/html/mov_bbb.mp4';
       const summary = document.getElementById('videoSummary').value.trim() || '오늘의 1분 말씀 영상을 시청하세요.';
-      const cnt = getMemberCount();
+      const cnt = getTargetCount('v');
       const cost = cnt * 50;
       const bal = getBalance();
       if (bal < cost) { alert('예치금이 부족합니다. 상단 [예치금 충전]을 먼저 진행해 주세요.'); openChargeModal(); return; }
