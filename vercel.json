@@ -1,9 +1,10 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/church", "destination": "/join.html?room=church" },
-    { "source": "/catholic", "destination": "/join.html?room=catholic" },
-    { "source": "/temple", "destination": "/join.html?room=temple" },
+    { "source": "/church", "destination": "/room.html?room=church" },
+    { "source": "/catholic", "destination": "/room.html?room=catholic" },
+    { "source": "/temple", "destination": "/room.html?room=temple" },
+    { "source": "/room", "destination": "/room.html" },
     { "source": "/manager", "destination": "/manager.html" },
     { "source": "/join", "destination": "/join.html" },
     { "source": "/admin", "destination": "/admin.html" }

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리아파트 안심신도 | 등록방</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    body { font-family: 'Pretendard', sans-serif; background: #f8fafc; color: #0f172a; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="text-sm font-bold text-slate-600 hover:text-slate-900">← 메인 화면으로</a>
+      <span id="topBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-blue-100 text-blue-700">교회 등록방</span>
+    </div>
+  </header>
+
+  <section id="roomHero" class="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white py-14 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <div id="roomIcon" class="text-5xl mb-3">✝️</div>
+      <h1 id="roomTitle" class="text-3xl md:text-4xl font-extrabold mb-3">교회 등록방</h1>
+      <p id="roomSubtitle" class="text-blue-100 text-base md:text-lg mb-8">
+        모바일 주보(20원) · 목사님 1분 설교(50원) · 성도 안심주차 QR을 한 번에 관리하고 발송합니다.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a id="btnManager" href="/manager.html?room=church" class="px-6 py-3.5 rounded-xl bg-white text-slate-900 font-extrabold text-sm shadow-lg hover:bg-slate-100">
+          ⚙️ 관리자 입장 (주보 · 1분 영상 발송)
+        </a>
+        <a id="btnJoin" href="/join.html?room=church" class="px-6 py-3.5 rounded-xl bg-white/15 border border-white/30 text-white font-extrabold text-sm hover:bg-white/25">
+          📱 성도 화면 보기 (주보 · 안심주차 등록)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 flex-1 w-full">
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <span class="text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-700">건당 20원</span>
+        <h2 id="f1Title" class="text-lg font-extrabold mt-3 mb-2">큰 글씨 모바일 주보 발송</h2>
+        <p id="f1Desc" class="text-sm text-slate-600 leading-relaxed">주보 이미지/PDF와 공지를 웹푸시로 발송하며 어르신 큰 글씨 모드와 헌금 계좌 복사를 지원합니다.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <span class="text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-700">건당 50원</span>
+        <h2 id="f2Title" class="text-lg font-extrabold mt-3 mb-2">목사님 1분 설교 동영상</h2>
+        <p id="f2Desc" class="text-sm text-slate-600 leading-relaxed">주중 성도 스마트폰 알림으로 1분 설교 영상을 직접 전송해 터치 즉시 재생됩니다.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <span class="text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-700">010 비공개</span>
+        <h2 id="f3Title" class="text-lg font-extrabold mt-3 mb-2">성도 안심주차 QR 카드</h2>
+        <p id="f3Desc" class="text-sm text-slate-600 leading-relaxed">주일 주차장 이중주차 연락을 개인 휴대폰 번호 노출 없이 해결합니다.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const ROOM_DATA = {
+      church: {
+        badge: '교회 등록방',
+        badgeCls: 'bg-blue-100 text-blue-700',
+        heroCls: 'bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white py-14 px-4 text-center',
+        icon: '✝️',
+        title: '교회 등록방',
+        subtitle: '모바일 주보(20원) · 목사님 1분 설교(50원) · 성도 안심주차 QR을 한 번에 관리하고 발송합니다.',
+        subCls: 'text-blue-100 text-base md:text-lg mb-8',
+        mgrBtn: '⚙️ 관리자 입장 (주보 · 1분 설교 발송)',
+        joinBtn: '📱 성도 화면 보기 (주보 · 안심주차 등록)',
+        f1Title: '큰 글씨 모바일 주보 발송',
+        f1Desc: '주보 이미지/PDF와 공지를 웹푸시로 발송하며 어르신 큰 글씨 모드와 온라인 헌금 계좌 복사를 지원합니다.',
+        f2Title: '목사님 1분 설교 동영상',
+        f2Desc: '주중 성도 스마트폰 알림으로 1분 설교 영상을 직접 전송해 터치 즉시 재생됩니다.',
+        f3Title: '성도 안심주차 QR 카드',
+        f3Desc: '주일 예배 주차장 이중주차 연락을 성도 개인번호 노출 없이 해결합니다.'
+      },
+      catholic: {
+        badge: '성당 등록방',
+        badgeCls: 'bg-purple-100 text-purple-700',
+        heroCls: 'bg-gradient-to-br from-purple-900 via-purple-800 to-fuchsia-900 text-white py-14 px-4 text-center',
+        icon: '⛪',
+        title: '성당 등록방',
+        subtitle: '본당 모바일 주보(20원) · 신부님 1분 강론(50원) · 교우 안심주차 QR을 한 번에 관리하고 발송합니다.',
+        subCls: 'text-purple-100 text-base md:text-lg mb-8',
+        mgrBtn: '⚙️ 관리자 입장 (주보 · 1분 강론 발송)',
+        joinBtn: '📱 교우 화면 보기 (주보 · 안심주차 등록)',
+        f1Title: '큰 글씨 본당 주보 발송',
+        f1Desc: '본당 주보와 미사 안내를 웹푸시로 발송하며 큰 글씨 보기와 교무금/헌금 계좌 복사를 지원합니다.',
+        f2Title: '신부님 1분 강론 동영상',
+        f2Desc: '주중 교우 스마트폰 알림으로 1분 강론 영상을 전송해 터치 즉시 재생됩니다.',
+        f3Title: '교우 안심주차 QR 카드',
+        f3Desc: '주일 미사 주차장 이중주차 연락을 교우 개인번호 노출 없이 해결합니다.'
+      },
+      temple: {
+        badge: '사찰 등록방',
+        badgeCls: 'bg-amber-100 text-amber-800',
+        heroCls: 'bg-gradient-to-br from-amber-900 via-amber-800 to-orange-900 text-white py-14 px-4 text-center',
+        icon: '☸️',
+        title: '사찰 등록방',
+        subtitle: '사찰 소식지(20원) · 스님 1분 법문(50원) · 신도 안심주차 QR을 한 번에 관리하고 발송합니다.',
+        subCls: 'text-amber-100 text-base md:text-lg mb-8',
+        mgrBtn: '⚙️ 관리자 입장 (소식지 · 1분 법문 발송)',
+        joinBtn: '📱 불자(신도) 화면 보기 (소식지 · 안심주차 등록)',
+        f1Title: '큰 글씨 사찰 소식지 발송',
+        f1Desc: '법회 일정과 사찰 소식을 웹푸시로 발송하며 큰 글씨 보기와 시주/불사 계좌 복사를 지원합니다.',
+        f2Title: '스님 1분 법문 동영상',
+        f2Desc: '신도 스마트폰 알림으로 스님 1분 법문 영상을 전송해 터치 즉시 재생됩니다.',
+        f3Title: '신도 안심주차 QR 카드',
+        f3Desc: '법회·명절 주차장 이중주차 연락을 신도 개인번호 노출 없이 해결합니다.'
+      }
+    };
+
+    const qRoom = new URLSearchParams(location.search).get('room');
+    const room = ROOM_DATA[qRoom] ? qRoom : 'church';
+    const d = ROOM_DATA[room];
+    document.title = `우리아파트 안심신도 | ${d.title}`;
+    document.getElementById('topBadge').textContent = d.badge;
+    document.getElementById('topBadge').className = `text-xs font-extrabold px-3 py-1 rounded-full ${d.badgeCls}`;
+    document.getElementById('roomHero').className = d.heroCls;
+    document.getElementById('roomIcon').textContent = d.icon;
+    document.getElementById('roomTitle').textContent = d.title;
+    document.getElementById('roomSubtitle').textContent = d.subtitle;
+    document.getElementById('roomSubtitle').className = d.subCls;
+    document.getElementById('btnManager').textContent = d.mgrBtn;
+    document.getElementById('btnManager').href = `/manager.html?room=${room}`;
+    document.getElementById('btnJoin').textContent = d.joinBtn;
+    document.getElementById('btnJoin').href = `/join.html?room=${room}`;
+    document.getElementById('f1Title').textContent = d.f1Title;
+    document.getElementById('f1Desc').textContent = d.f1Desc;
+    document.getElementById('f2Title').textContent = d.f2Title;
+    document.getElementById('f2Desc').textContent = d.f2Desc;
+    document.getElementById('f3Title').textContent = d.f3Title;
+    document.getElementById('f3Desc').textContent = d.f3Desc;
+  </script>
+</body>
+</html>

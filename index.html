@@ -97,41 +97,35 @@
       <h1>모바일 소식지(20원) · 1분 영상(50원)<br>안심주차 QR까지 하나로 연결하는 알림 플랫폼</h1>
       <p>인쇄 비용과 비싼 문자 발송 비용을 줄이고, 구성원 스마트폰에 고화질 소식지와 1분 영상을 바로 전달합니다. 아래에서 해당 전용 방으로 입장하세요.</p>
 
-      <!-- 전용 방 입장 (종교별 색채는 각 방 내부에서만 적용) -->
+      <!-- 등록방 입장 (종교별 색채는 각 방에 들어간 후 표시) -->
       <div class="room-entry-grid">
-        <div class="room-entry">
+        <a href="/room.html?room=church" class="room-entry">
           <div>
-            <div class="room-num">ROOM 01</div>
-            <div class="room-name">1번 방 · 교회</div>
-            <div class="room-desc">교회 전용 화면 및 관리자 기능으로 이동합니다.</div>
+            <div class="room-name">교회 등록방</div>
+            <div class="room-desc">교회 전용 등록 및 안내 방으로 입장합니다.</div>
           </div>
           <div class="room-actions">
-            <a href="/manager?room=church" class="room-go">관리자 입장</a>
-            <a href="/join?room=church" class="room-go sub">회원 화면</a>
+            <span class="room-go">등록방 입장 →</span>
           </div>
-        </div>
-        <div class="room-entry">
+        </a>
+        <a href="/room.html?room=catholic" class="room-entry">
           <div>
-            <div class="room-num">ROOM 02</div>
-            <div class="room-name">2번 방 · 성당</div>
-            <div class="room-desc">성당 전용 화면 및 관리자 기능으로 이동합니다.</div>
+            <div class="room-name">성당 등록방</div>
+            <div class="room-desc">성당 전용 등록 및 안내 방으로 입장합니다.</div>
           </div>
           <div class="room-actions">
-            <a href="/manager?room=catholic" class="room-go">관리자 입장</a>
-            <a href="/join?room=catholic" class="room-go sub">회원 화면</a>
+            <span class="room-go">등록방 입장 →</span>
           </div>
-        </div>
-        <div class="room-entry">
+        </a>
+        <a href="/room.html?room=temple" class="room-entry">
           <div>
-            <div class="room-num">ROOM 03</div>
-            <div class="room-name">3번 방 · 사찰</div>
-            <div class="room-desc">사찰 전용 화면 및 관리자 기능으로 이동합니다.</div>
+            <div class="room-name">사찰 등록방</div>
+            <div class="room-desc">사찰 전용 등록 및 안내 방으로 입장합니다.</div>
           </div>
           <div class="room-actions">
-            <a href="/manager?room=temple" class="room-go">관리자 입장</a>
-            <a href="/join?room=temple" class="room-go sub">회원 화면</a>
+            <span class="room-go">등록방 입장 →</span>
           </div>
-        </div>
+        </a>
       </div>
     </div>
   </section>
@@ -144,8 +138,8 @@
       <div class="steps-grid">
         <div class="step-box">
           <span class="step-num">STEP 1</span>
-          <h3>전용 방 개설 · 정보 등록</h3>
-          <p>해당 방(1~3번 방) 관리자 화면에서 단체명, 대표자명, 안내 계좌 등 기본 정보를 입력합니다.</p>
+          <h3>등록방 입장 · 정보 등록</h3>
+          <p>해당 등록방(교회·성당·사찰)으로 들어가 단체명, 대표자명, 안내 계좌 등 기본 정보를 입력합니다.</p>
         </div>
         <div class="step-box">
           <span class="step-num">STEP 2</span>
@@ -211,11 +205,11 @@
       <form onsubmit="submitShindoOrder(event)">
         <div class="form-grid">
           <div class="form-group">
-            <label class="form-label">1. 이용 방 선택 (필수)</label>
+            <label class="form-label">1. 등록방 선택 (필수)</label>
             <select id="oRoomType" class="form-select" required>
-              <option value="church">1번 방 — 교회</option>
-              <option value="catholic">2번 방 — 성당</option>
-              <option value="temple">3번 방 — 사찰</option>
+              <option value="church">교회 등록방</option>
+              <option value="catholic">성당 등록방</option>
+              <option value="temple">사찰 등록방</option>
             </select>
           </div>
           <div class="form-group">
