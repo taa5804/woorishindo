@@ -107,7 +107,10 @@
       }
     };
 
-    const room = META[new URLSearchParams(location.search).get('room')] ? new URLSearchParams(location.search).get('room') : 'church';
+    const _qs = new URLSearchParams(location.search);
+    const room = META[_qs.get('room')] ? _qs.get('room') : 'church';
+    const orgId = _qs.get('orgId') || 'default';
+    const orgNameParam = _qs.get('orgName') || '';
     const m = META[room];
     document.getElementById('topBanner').className = `${m.bg} text-white px-5 pt-6 pb-5 rounded-b-3xl`;
     document.getElementById('roomPill').textContent = m.pill;
@@ -115,18 +118,18 @@
     document.getElementById('bulletinBadge').textContent = m.bulletinBadge;
     document.getElementById('accountTitle').textContent = m.accountTitle;
 
-    const savedOrg = JSON.parse(localStorage.getItem(`woorishindo_${room}_org`) || 'null');
-    document.getElementById('orgName').textContent = savedOrg?.orgName || m.org;
+    const savedOrg = JSON.parse(localStorage.getItem(`woorishindo_${room}_${orgId}_org`) || 'null');
+    document.getElementById('orgName').textContent = savedOrg?.orgName || orgNameParam || m.org;
     document.getElementById('leaderName').textContent = `${savedOrg?.leader || m.leader} · 우리아파트 안심신도`;
     document.getElementById('accountText').textContent = savedOrg?.account || m.account;
 
-    const savedBulletin = JSON.parse(localStorage.getItem(`woorishindo_${room}_latest_bulletin`) || 'null');
+    const savedBulletin = JSON.parse(localStorage.getItem(`woorishindo_${room}_${orgId}_latest_bulletin`) || 'null');
     if (savedBulletin) {
       document.getElementById('bulletinTitle').textContent = savedBulletin.title;
       document.getElementById('bulletinBody').textContent = savedBulletin.body;
     }
 
-    const savedVideo = JSON.parse(localStorage.getItem(`woorishindo_${room}_latest_video`) || 'null');
+    const savedVideo = JSON.parse(localStorage.getItem(`woorishindo_${room}_${orgId}_latest_video`) || 'null');
     if (savedVideo) {
       document.getElementById('videoTitle').textContent = savedVideo.title;
       document.getElementById('videoSummary').textContent = savedVideo.summary;
