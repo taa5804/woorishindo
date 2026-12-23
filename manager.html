@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리아파트 안심신도 | 단체 관리자 ERP (교회·성당·사찰)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    body { font-family: 'Pretendard', sans-serif; background: #f8fafc; color: #0f172a; }
+    .room-btn.active-church { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .room-btn.active-catholic { background: #7e22ce; color: #fff; border-color: #7e22ce; }
+    .room-btn.active-temple { background: #b45309; color: #fff; border-color: #b45309; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="/" class="text-lg font-extrabold text-slate-900">우리아파트 안심신도</a>
+        <span id="roomBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">교회 방</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="switchRoom('church')" id="btn-church" class="room-btn px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold">⛪ 교회 방</button>
+        <button onclick="switchRoom('catholic')" id="btn-catholic" class="room-btn px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold">✝️ 성당 방</button>
+        <button onclick="switchRoom('temple')" id="btn-temple" class="room-btn px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold">🪷 사찰 방</button>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="text-right">
+          <div class="text-[11px] text-slate-500">선불 충전 잔액</div>
+          <div id="balanceDisplay" class="text-base font-extrabold text-emerald-600">50,000원</div>
+        </div>
+        <button onclick="openChargeModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">+ 예치금 충전</button>
+        <a id="joinPreviewLink" href="/join?room=church" target="_blank" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">신도 화면 미리보기</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- 단체 기본 정보 & 종량제 단가 안내 -->
+    <section class="grid md:grid-cols-4 gap-4">
+      <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-slate-900" id="orgSettingsTitle">단체 정보 설정</h2>
+          <button onclick="saveOrgSettings()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800">저장</button>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div>
+            <label class="block text-xs text-slate-500 mb-1" id="orgNameLabel">교회명</label>
+            <input id="orgNameInput" type="text" class="w-full px-3 py-2 border border-slate-200 rounded-xl" placeholder="예: 은혜중앙교회" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1" id="leaderLabel">담임목사명</label>
+            <input id="leaderInput" type="text" class="w-full px-3 py-2 border border-slate-200 rounded-xl" placeholder="예: 김은혜 목사" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs text-slate-500 mb-1" id="accountLabel">헌금 계좌 (신도 화면 원터치 복사)</label>
+            <input id="accountInput" type="text" class="w-full px-3 py-2 border border-slate-200 rounded-xl" placeholder="예: 농협 301-0000-0000-00 (예금주: 은혜중앙교회)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-semibold text-slate-500">활성 수신 <span class="memberTerm">성도</span> 수</div>
+          <div class="text-3xl font-extrabold text-slate-900 mt-1"><span id="activeMemberCount">320</span>명</div>
+        </div>
+        <div class="text-xs text-slate-500 mt-3">안심주차 QR 등록 + 웹푸시/카톡 공유 연동</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-semibold text-slate-500">종량제 발송 단가 (월 고정비 0원)</div>
+          <div class="text-sm font-bold text-slate-800 mt-2">• <span class="bulletinTerm">모바일 주보</span>: <span class="text-blue-600">20원 / 건</span></div>
+          <div class="text-sm font-bold text-slate-800 mt-1">• <span class="videoTerm">1분 설교 동영상</span>: <span class="text-purple-600">50원 / 건</span></div>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-2">발송한 만큼만 예치금에서 자동 차감</div>
+      </div>
+    </section>
+
+    <!-- 2열 메인: 주보 발송(20원) + 1분 동영상 발송(50원) -->
+    <section class="grid md:grid-cols-2 gap-6">
+      <!-- 모바일 주보/소식지 발송 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">건당 20원</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-1" id="bulletinCardTitle">모바일 주보 발송</h3>
+          </div>
+        </div>
+        <div class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">제목</label>
+            <input id="bulletinTitle" type="text" class="w-full px-3 py-2 border border-slate-200 rounded-xl" placeholder="예: 12월 넷째 주 주일예배 주보 및 성탄절 안내" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">예배 순서 / 주요 공지 (어르신 큰 글씨 카드 자동 변환)</label>
+            <textarea id="bulletinBody" rows="4" class="w-full px-3 py-2 border border-slate-200 rounded-xl" placeholder="예: 1부 09:00 / 2부 11:00 / 본문 말씀: 요한복음 3:16&#10;금주 성가대 찬양 및 구역 모임 안내..."></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">주보 PDF / 이미지 파일 첨부 (선택)</label>
+            <input id="bulletinFile" type="file" accept=".pdf,image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-100 file:font-semibold" />
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 flex items-center justify-between text-xs">
+            <span>예상 차감액 (<span id="bCount">320</span>명 × 20원)</span>
+            <span class="font-extrabold text-blue-700 text-sm" id="bCost">6,400원</span>
+          </div>
+          <button onclick="sendBulletin()" class="w-full py-3 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700">
+            <span class="bulletinTerm">모바일 주보</span> 웹푸시 발송하기 (20원/건)
+          </button>
+        </div>
+      </div>
+
+      <!-- 1분 설교/강론/법문 동영상 발송 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-50 text-purple-700">건당 50원</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-1" id="videoCardTitle">목사님 1분 설교 동영상 발송</h3>
+          </div>
+        </div>
+        <div class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">영상 제목</label>
+            <input id="videoTitle" type="text" class="w-full px-3 py-2 border border-slate-200 rounded-xl" placeholder="예: [수요 1분 말씀] 흔들리지 않는 평안" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">1분 동영상 파일 업로드 (MP4) 또는 링크</label>
+            <input id="videoUrl" type="text" class="w-full px-3 py-2 border border-slate-200 rounded-xl mb-2" placeholder="영상 URL 또는 아래에서 MP4 파일 선택" />
+            <input id="videoFile" type="file" accept="video/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-100 file:font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">짧은 묵상 한 줄</label>
+            <input id="videoSummary" type="text" class="w-full px-3 py-2 border border-slate-200 rounded-xl" placeholder="예: 오늘 하루도 주님의 은혜 안에서 평안하시길 기도합니다." />
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 flex items-center justify-between text-xs">
+            <span>예상 차감액 (<span id="vCount">320</span>명 × 50원)</span>
+            <span class="font-extrabold text-purple-700 text-sm" id="vCost">16,000원</span>
+          </div>
+          <button onclick="sendVideo()" class="w-full py-3 rounded-xl bg-purple-600 text-white font-bold hover:bg-purple-700">
+            <span class="videoTerm">1분 설교 동영상</span> 웹푸시 발송하기 (50원/건)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 안심주차 QR 및 발송 이력 -->
+    <section class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-extrabold text-slate-900">안심주차 QR 등록 현황</h3>
+          <button onclick="addMockMember()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200">+ 테스트 등록</button>
+        </div>
+        <div id="memberList" class="divide-y divide-slate-100 text-sm max-h-64 overflow-y-auto"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <h3 class="font-extrabold text-slate-900 mb-4">최근 발송 및 과금 이력</h3>
+        <div id="sendLogList" class="divide-y divide-slate-100 text-sm max-h-64 overflow-y-auto"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 선불 예치금 충전 모달 -->
+  <div id="chargeModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">선불 예치금 충전 요청</h3>
+        <button onclick="closeChargeModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm space-y-1">
+        <div class="text-xs font-bold text-emerald-700">무통장 입금 계좌 (입금 즉시 자동 승인)</div>
+        <div class="font-extrabold text-slate-900">농협 199-02-289684 (예금주: 송해석)</div>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">충전 금액 선택</label>
+          <select id="chargeAmount" class="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold">
+            <option value="50000">50,000원 (주보 2,500건 / 영상 1,000건)</option>
+            <option value="100000" selected>100,000원 (주보 5,000건 / 영상 2,000건)</option>
+            <option value="300000">300,000원 (주보 15,000건 / 영상 6,000건)</option>
+            <option value="500000">500,000원</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">입금자명 (단체명 또는 담당자명)</label>
+          <input id="depositorName" type="text" class="w-full px-3 py-2 border border-slate-200 rounded-xl" placeholder="예: 은혜중앙교회" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">담당자 연락처</label>
+          <input id="depositorPhone" type="tel" class="w-full px-3 py-2 border border-slate-200 rounded-xl" placeholder="010-0000-0000" />
+        </div>
+      </div>
+      <button id="chargeSubmitBtn" onclick="submitChargeRequest()" class="w-full py-3 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700">충전 신청 완료 (입금 확인 자동 승인)</button>
+    </div>
+  </div>
+
+  <script>
+    const ROOM_META = {
+      church: {
+        badge: '교회 방', badgeClass: 'bg-blue-100 text-blue-700',
+        orgLabel: '교회명', defaultOrg: '은혜중앙교회',
+        leaderLabel: '담임목사명', defaultLeader: '김은혜 목사',
+        accountLabel: '온라인 헌금 계좌', defaultAccount: '농협 301-1234-5678-90 (예금주: 은혜중앙교회)',
+        memberTerm: '성도', bulletinTerm: '모바일 주보', videoTerm: '목사님 1분 설교 동영상',
+        bulletinCardTitle: '모바일 주보 발송', videoCardTitle: '목사님 1분 설교 동영상 발송'
+      },
+      catholic: {
+        badge: '성당 방', badgeClass: 'bg-purple-100 text-purple-700',
+        orgLabel: '성당명', defaultOrg: '명동성당',
+        leaderLabel: '주임신부명', defaultLeader: '이요한 신부',
+        accountLabel: '교무금 / 헌금 계좌', defaultAccount: '국민 001-22-334455 (예금주: 천주교명동성당)',
+        memberTerm: '교우', bulletinTerm: '모바일 주보', videoTerm: '신부님 1분 강론 동영상',
+        bulletinCardTitle: '성당 모바일 주보 발송', videoCardTitle: '신부님 1분 강론 동영상 발송'
+      },
+      temple: {
+        badge: '사찰 방', badgeClass: 'bg-amber-100 text-amber-800',
+        orgLabel: '사찰명', defaultOrg: '봉은사',
+        leaderLabel: '주지스님명', defaultLeader: '법명 주지스님',
+        accountLabel: '시주 / 불사 계좌', defaultAccount: '신한 110-222-333444 (예금주: 대한불교조계종봉은사)',
+        memberTerm: '불자(신도)', bulletinTerm: '모바일 사찰 소식지', videoTerm: '스님 1분 법문 동영상',
+        bulletinCardTitle: '모바일 사찰 소식지 발송', videoCardTitle: '스님 1분 법문 동영상 발송'
+      }
+    };
+
+    let currentRoom = new URLSearchParams(location.search).get('room') || 'church';
+    if (!ROOM_META[currentRoom]) currentRoom = 'church';
+
+    function getStateKey(suffix) { return `woorishindo_${currentRoom}_${suffix}`; }
+
+    function loadRoomState() {
+      const m = ROOM_META[currentRoom];
+      document.getElementById('roomBadge').textContent = m.badge;
+      document.getElementById('roomBadge').className = `text-xs font-bold px-2.5 py-1 rounded-full ${m.badgeClass}`;
+      ['church', 'catholic', 'temple'].forEach(r => {
+        const b = document.getElementById('btn-' + r);
+        b.className = 'room-btn px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold ' + (r === currentRoom ? `active-${r}` : 'bg-white text-slate-700');
+      });
+
+      document.getElementById('orgNameLabel').textContent = m.orgLabel;
+      document.getElementById('leaderLabel').textContent = m.leaderLabel;
+      document.getElementById('accountLabel').textContent = m.accountLabel;
+      document.getElementById('bulletinCardTitle').textContent = m.bulletinCardTitle;
+      document.getElementById('videoCardTitle').textContent = m.videoCardTitle;
+      document.querySelectorAll('.memberTerm').forEach(el => el.textContent = m.memberTerm);
+      document.querySelectorAll('.bulletinTerm').forEach(el => el.textContent = m.bulletinTerm);
+      document.querySelectorAll('.videoTerm').forEach(el => el.textContent = m.videoTerm);
+      document.getElementById('joinPreviewLink').href = `/join?room=${currentRoom}`;
+
+      const savedGlobal = JSON.parse(localStorage.getItem('woorishindo_settings') || '{}');
+      const savedOrg = JSON.parse(localStorage.getItem(getStateKey('org')) || 'null') || {
+        orgName: (savedGlobal.room === currentRoom && savedGlobal.orgName) ? savedGlobal.orgName : m.defaultOrg,
+        leader: m.defaultLeader,
+        account: m.defaultAccount
+      };
+      document.getElementById('orgNameInput').value = savedOrg.orgName;
+      document.getElementById('leaderInput').value = savedOrg.leader;
+      document.getElementById('accountInput').value = savedOrg.account;
+
+      if (localStorage.getItem(getStateKey('balance')) === null) {
+        localStorage.setItem(getStateKey('balance'), '50000');
+      }
+      if (!localStorage.getItem(getStateKey('members'))) {
+        localStorage.setItem(getStateKey('members'), JSON.stringify([
+          { name: '김철수', car: '12가 3456', qr: 'QR-001', push: '허용(Android)' },
+          { name: '이영희', car: '34나 7890', qr: 'QR-002', push: '홈화면(iOS)' },
+          { name: '박민수', car: '56다 1122', qr: 'QR-003', push: '허용(Android)' }
+        ]));
+      }
+      renderBalanceAndCounts();
+      renderMembers();
+      renderLogs();
+    }
+
+    function switchRoom(room) {
+      currentRoom = room;
+      history.replaceState(null, '', `/manager?room=${room}`);
+      loadRoomState();
+    }
+
+    function saveOrgSettings() {
+      const data = {
+        orgName: document.getElementById('orgNameInput').value.trim(),
+        leader: document.getElementById('leaderInput').value.trim(),
+        account: document.getElementById('accountInput').value.trim()
+      };
+      localStorage.setItem(getStateKey('org'), JSON.stringify(data));
+      alert('단체 정보가 저장되었습니다. 신도 화면에 즉시 반영됩니다.');
+    }
+
+    function getBalance() { return Number(localStorage.getItem(getStateKey('balance')) || 0); }
+    function getMemberCount() { return 320 + JSON.parse(localStorage.getItem(getStateKey('members')) || '[]').length - 3; }
+
+    function renderBalanceAndCounts() {
+      const bal = getBalance();
+      const cnt = getMemberCount();
+      document.getElementById('balanceDisplay').textContent = bal.toLocaleString() + '원';
+      document.getElementById('activeMemberCount').textContent = cnt.toLocaleString();
+      document.getElementById('bCount').textContent = cnt.toLocaleString();
+      document.getElementById('vCount').textContent = cnt.toLocaleString();
+      document.getElementById('bCost').textContent = (cnt * 20).toLocaleString() + '원';
+      document.getElementById('vCost').textContent = (cnt * 50).toLocaleString() + '원';
+    }
+
+    function addLog(type, title, count, unitPrice, total) {
+      const logs = JSON.parse(localStorage.getItem(getStateKey('logs')) || '[]');
+      logs.unshift({
+        time: new Date().toLocaleString('ko-KR'),
+        type, title, count, unitPrice, total
+      });
+      localStorage.setItem(getStateKey('logs'), JSON.stringify(logs.slice(0, 30)));
+      renderLogs();
+    }
+
+    function sendBulletin() {
+      const title = document.getElementById('bulletinTitle').value.trim() || `${ROOM_META[currentRoom].bulletinTerm} 안내`;
+      const body = document.getElementById('bulletinBody').value.trim() || '이번 주 예배/법회 안내 및 주요 일정을 확인하세요.';
+      const cnt = getMemberCount();
+      const cost = cnt * 20;
+      const bal = getBalance();
+      if (bal < cost) { alert('예치금이 부족합니다. 상단 [예치금 충전]을 먼저 진행해 주세요.'); openChargeModal(); return; }
+      localStorage.setItem(getStateKey('balance'), String(bal - cost));
+      localStorage.setItem(getStateKey('latest_bulletin'), JSON.stringify({ title, body, date: new Date().toLocaleDateString('ko-KR') }));
+      addLog(ROOM_META[currentRoom].bulletinTerm, title, cnt, 20, cost);
+      renderBalanceAndCounts();
+      alert(`${cnt}명에게 ${ROOM_META[currentRoom].bulletinTerm} 웹푸시를 발송했습니다. (${cost.toLocaleString()}원 차감)`);
+    }
+
+    function sendVideo() {
+      const title = document.getElementById('videoTitle').value.trim() || `${ROOM_META[currentRoom].videoTerm}`;
+      const url = document.getElementById('videoUrl').value.trim() || 'https://www.w3schools.com/html/mov_bbb.mp4';
+      const summary = document.getElementById('videoSummary').value.trim() || '오늘의 1분 말씀 영상을 시청하세요.';
+      const cnt = getMemberCount();
+      const cost = cnt * 50;
+      const bal = getBalance();
+      if (bal < cost) { alert('예치금이 부족합니다. 상단 [예치금 충전]을 먼저 진행해 주세요.'); openChargeModal(); return; }
+      localStorage.setItem(getStateKey('balance'), String(bal - cost));
+      localStorage.setItem(getStateKey('latest_video'), JSON.stringify({ title, url, summary, date: new Date().toLocaleDateString('ko-KR') }));
+      addLog(ROOM_META[currentRoom].videoTerm, title, cnt, 50, cost);
+      renderBalanceAndCounts();
+      alert(`${cnt}명에게 1분 동영상 웹푸시를 발송했습니다. (${cost.toLocaleString()}원 차감)`);
+    }
+
+    function addMockMember() {
+      const members = JSON.parse(localStorage.getItem(getStateKey('members')) || '[]');
+      const n = members.length + 1;
+      members.unshift({ name: `신규${ROOM_META[currentRoom].memberTerm}${n}`, car: `77라 ${1000 + n}`, qr: `QR-00${n}`, push: '허용(Android)' });
+      localStorage.setItem(getStateKey('members'), JSON.stringify(members));
+      renderMembers();
+      renderBalanceAndCounts();
+    }
+
+    function renderMembers() {
+      const members = JSON.parse(localStorage.getItem(getStateKey('members')) || '[]');
+      document.getElementById('memberList').innerHTML = members.map(m => `
+        <div class="py-2.5 flex items-center justify-between">
+          <div>
+            <span class="font-bold text-slate-800">${m.name}</span>
+            <span class="text-xs text-slate-500 ml-2">${m.car}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600">${m.qr}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">${m.push}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderLogs() {
+      const logs = JSON.parse(localStorage.getItem(getStateKey('logs')) || '[]');
+      document.getElementById('sendLogList').innerHTML = logs.length ? logs.map(l => `
+        <div class="py-2.5 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-slate-800">[${l.type}] ${l.title}</div>
+            <div class="text-xs text-slate-400">${l.time} · ${l.count}명 × ${l.unitPrice}원</div>
+          </div>
+          <div class="font-extrabold text-rose-600">-${l.total.toLocaleString()}원</div>
+        </div>
+      `).join('') : '<div class="py-8 text-center text-slate-400 text-xs">아직 발송 이력이 없습니다.</div>';
+    }
+
+    function openChargeModal() {
+      document.getElementById('depositorName').value = document.getElementById('orgNameInput').value.trim();
+      document.getElementById('chargeModal').classList.remove('hidden');
+    }
+    function closeChargeModal() { document.getElementById('chargeModal').classList.add('hidden'); }
+
+    async function submitChargeRequest() {
+      const amount = Number(document.getElementById('chargeAmount').value);
+      const depositor = document.getElementById('depositorName').value.trim();
+      const phone = document.getElementById('depositorPhone').value.trim();
+      if (!depositor || !phone) { alert('입금자명과 연락처를 입력해 주세요.'); return; }
+      const btn = document.getElementById('chargeSubmitBtn');
+      btn.disabled = true; btn.textContent = '접수 중...';
+      try {
+        const res = await fetch('/api/charge-request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'request',
+            id: 'chg_shindo_' + Date.now(),
+            company: `[안심신도:${ROOM_META[currentRoom].badge}] ${document.getElementById('orgNameInput').value.trim()}`,
+            depositor,
+            phone,
+            amount,
+            room: currentRoom
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || '충전 신청 실패');
+        alert(`충전 신청이 접수되었습니다. 농협 199-02-289684(예금주: 송해석) 계좌로 ${amount.toLocaleString()}원 입금 시 자동 승인됩니다.`);
+        closeChargeModal();
+      } catch (e) {
+        alert('오류: ' + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = '충전 신청 완료 (입금 확인 자동 승인)';
+      }
+    }
+
+    loadRoomState();
+  </script>
+</body>
+</html>
