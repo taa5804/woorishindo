@@ -31,8 +31,8 @@
     /* 1. 일반형: 60mm 2중 원형 배면스티커 (마트 원형 SVG) */
     .circle-wrap {
       position: relative;
-      width: 244px;
-      height: 244px;
+      width: 264px;
+      height: 264px;
       border-radius: 50%;
       box-shadow: 0 16px 34px rgba(0,0,0,0.55);
       overflow: hidden;
@@ -41,7 +41,7 @@
     .circle-qr-box {
       position: absolute;
       left: 50%;
-      top: 52.5%;
+      top: 50%;
       transform: translate(-50%, -50%);
       background: #ffffff;
       padding: 4px;
@@ -238,12 +238,12 @@
                       <textPath href="#topArc_${s.id}" startOffset="50%" text-anchor="middle">${s.org} · 안심주차스티커</textPath>
                     </text>
                     <text x="150" y="79" text-anchor="middle" fill="${s.color}" font-size="19" font-weight="900" font-family="Pretendard, sans-serif">차량이동 요청QR</text>
-                    <text x="150" y="226" text-anchor="middle" fill="#334155" font-size="9.8" font-weight="800" font-family="Pretendard, sans-serif">차량이동 요청시 QR을 스캔해 주세요</text>
+                    <text x="150" y="230" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="800" font-family="Pretendard, sans-serif">차량이동 요청시 QR을 스캔해 주세요</text>
                     <text fill="#ffffff" font-size="11" font-weight="800" letter-spacing="1.2" dominant-baseline="middle" font-family="monospace">
                       <textPath href="#botArc_${s.id}" startOffset="50%" text-anchor="middle">${s.code}</textPath>
                     </text>
                   </svg>
-                  <div class="circle-qr-box">${qrSvg('w-20 h-20')}</div>
+                  <div class="circle-qr-box">${qrSvg('w-[76px] h-[76px]')}</div>
                 </div>
               </div>
               <div class="text-xs text-slate-600 font-bold mt-3">300장 12만 / 600장 24만 / 1,100장 44만 (VAT 별도)</div>
