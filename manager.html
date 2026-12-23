@@ -260,9 +260,9 @@
       }
       if (!localStorage.getItem(getStateKey('members'))) {
         localStorage.setItem(getStateKey('members'), JSON.stringify([
-          { name: '김철수', car: '12가 3456', qr: 'QR-001', push: '허용(Android)' },
-          { name: '이영희', car: '34나 7890', qr: 'QR-002', push: '홈화면(iOS)' },
-          { name: '박민수', car: '56다 1122', qr: 'QR-003', push: '허용(Android)' }
+          { name: '김철수', qr: 'QR-001', push: '허용(Android)' },
+          { name: '이영희', qr: 'QR-002', push: '홈화면(iOS)' },
+          { name: '박민수', qr: 'QR-003', push: '허용(Android)' }
         ]));
       }
       renderBalanceAndCounts();
@@ -399,7 +399,7 @@
     function addMockMember() {
       const members = JSON.parse(localStorage.getItem(getStateKey('members')) || '[]');
       const n = members.length + 1;
-      members.unshift({ name: `신규${ROOM_META[currentRoom].memberTerm}${n}`, car: `77라 ${1000 + n}`, qr: `QR-00${n}`, push: '허용(Android)' });
+      members.unshift({ name: `신규${ROOM_META[currentRoom].memberTerm}${n}`, qr: `QR-00${n}`, push: '허용(Android)' });
       localStorage.setItem(getStateKey('members'), JSON.stringify(members));
       renderMembers();
       renderBalanceAndCounts();
@@ -411,7 +411,6 @@
         <div class="py-2.5 flex items-center justify-between">
           <div>
             <span class="font-bold text-slate-800">${m.name}</span>
-            <span class="text-xs text-slate-500 ml-2">${m.car}</span>
           </div>
           <div class="flex items-center gap-2">
             <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600">${m.qr}</span>
