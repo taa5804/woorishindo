@@ -11,13 +11,18 @@
     body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.65; }
     a { text-decoration: none; color: inherit; }
     .topbar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid #e2e8f0; }
-    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; color: #0f172a; }
-    .brand-badge { background: #0f172a; color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 999px; font-weight: 700; }
-    .nav-links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .nav-btn { padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 700; border: 1px solid #cbd5e1; background: #fff; color: #1e293b; cursor: pointer; }
-    .nav-btn:hover { background: #f1f5f9; }
-    .nav-btn.primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; color: #0f172a; }
+    .brand-badge { background: #0f172a; color: #fff; font-size: 11.5px; padding: 4px 10px; border-radius: 999px; font-weight: 700; }
+    .nav-links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; flex: 1; justify-content: flex-end; }
+    .nav-btn { padding: 10px 18px; border-radius: 11px; font-size: 14.5px; font-weight: 800; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+    .nav-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15,23,42,0.1); }
+    .nav-btn.c-blue { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+    .nav-btn.c-green { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+    .nav-btn.c-amber { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
+    .nav-btn.c-indigo { background: #eef2ff; color: #4338ca; border-color: #a5b4fc; }
+    .nav-btn.c-slate { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .nav-btn.primary { background: linear-gradient(135deg, #1d4ed8, #0f172a); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(29,78,216,0.25); }
 
     .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #334155 100%); color: #fff; padding: 54px 18px 48px; text-align: center; }
     .hero-inner { max-width: 960px; margin: 0 auto; }
@@ -82,11 +87,11 @@
         <span class="brand-badge">무설치 QR · 웹푸시 플랫폼</span>
       </div>
       <div class="nav-links">
-        <a href="/qr-sample.html" class="nav-btn">QR 샘플보기</a>
-        <a href="#howToUse" class="nav-btn">이용방법</a>
-        <a href="#generalNotice" class="nav-btn">일반 안내</a>
-        <a href="#pricingSection" class="nav-btn">요금 안내</a>
-        <a href="/admin" class="nav-btn">본사 관리</a>
+        <a href="/qr-sample.html" class="nav-btn c-blue">QR 샘플보기</a>
+        <a href="#howToUse" class="nav-btn c-green">이용방법</a>
+        <a href="#generalNotice" class="nav-btn c-amber">일반 안내</a>
+        <a href="#pricingSection" class="nav-btn c-indigo">요금 안내</a>
+        <a href="/admin" class="nav-btn c-slate">본사 관리</a>
         <a href="#orderSection" class="nav-btn primary">도입 신청</a>
       </div>
     </div>
