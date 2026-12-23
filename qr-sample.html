@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리아파트 안심신도 | QR 카드 샘플보기 (일반형 원형 · 고급형 사각형)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    body { font-family: 'Pretendard', sans-serif; background: #f8fafc; color: #0f172a; }
+    .metal-card {
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 55%, #334155 100%);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .round-sticker {
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #f1f5f9 100%);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="/" class="text-sm font-bold text-slate-600 hover:text-slate-900">← 메인 화면으로</a>
+        <span class="text-base font-extrabold text-slate-900">QR 카드 실물 샘플보기</span>
+      </div>
+      <a href="/#orderSection" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold hover:bg-slate-800">도입 신청하기</a>
+    </div>
+  </header>
+
+  <section class="bg-slate-900 text-white py-10 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-white/15 text-slate-200 mb-3">일반형 원형 (400원) · 고급형 사각 메탈 (800원)</span>
+      <h1 class="text-2xl md:text-3xl font-extrabold mb-2">교회 · 성당 · 사찰 안심주차 QR 샘플</h1>
+      <p class="text-sm text-slate-300">원하시는 단체 로고와 명칭을 넣어 깔끔하게 제작해 드립니다. (300장 · 600장 · 1,100장 단위, 부가세 별도)</p>
+    </div>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-4 py-10 space-y-10 flex-1 w-full">
+    <div id="samplesContainer" class="space-y-10"></div>
+
+    <!-- 하단: 등록방법 및 사용방법 -->
+    <section class="grid md:grid-cols-2 gap-6 pt-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+        <div class="inline-block text-xs font-extrabold px-3 py-1 rounded-lg bg-slate-900 text-white">QR 등록방법 (최초 1회)</div>
+        <h2 class="text-xl font-extrabold text-slate-900">스티커 수령 후 10초 만에 등록 완료</h2>
+        <ol class="space-y-3 text-sm text-slate-700">
+          <li class="flex gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-slate-100 font-extrabold text-xs flex items-center justify-center">1</span>
+            <span>배부받은 <b>안심주차 QR 카드(원형/사각형)</b>를 스마트폰 카메라로 비춥니다.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-slate-100 font-extrabold text-xs flex items-center justify-center">2</span>
+            <span>열린 등록 화면에 <b>성함</b>과 <b>휴대폰 번호</b>(외부 절대 비공개)를 입력합니다.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-slate-100 font-extrabold text-xs flex items-center justify-center">3</span>
+            <span>알림 허용(안드로이드는 버튼 터치, 아이폰은 Safari 홈 화면 추가)을 누르면 등록이 끝납니다.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-slate-100 font-extrabold text-xs flex items-center justify-center">4</span>
+            <span>차량 앞유리 안쪽(운전석 또는 조수석 하단)에 부착하시면 바로 사용 가능합니다.</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+        <div class="inline-block text-xs font-extrabold px-3 py-1 rounded-lg bg-blue-700 text-white">QR 사용방법 (이중주차 · 알림 수신)</div>
+        <h2 class="text-xl font-extrabold text-slate-900">010 번호 노출 없이 안전한 주차 연락</h2>
+        <ol class="space-y-3 text-sm text-slate-700">
+          <li class="flex gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-blue-50 text-blue-700 font-extrabold text-xs flex items-center justify-center">1</span>
+            <span>주차장 이중주차 등으로 이동 요청이 필요할 때, 상대방이 차량 앞유리의 <b>QR 코드를 스캔</b>합니다.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-blue-50 text-blue-700 font-extrabold text-xs flex items-center justify-center">2</span>
+            <span>차주의 <b>010 개인번호는 전혀 노출되지 않고</b>, 차주 스마트폰으로 즉시 안심알림이 전송됩니다.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-blue-50 text-blue-700 font-extrabold text-xs flex items-center justify-center">3</span>
+            <span>한 번 등록된 회원은 주중에도 소속 단체의 <b>모바일 주보·소식지(20원)</b>와 <b>1분 영상(50원)</b>을 바로 받아볼 수 있습니다.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-blue-50 text-blue-700 font-extrabold text-xs flex items-center justify-center">4</span>
+            <span><b>일반형 원형(60mm 스티커)</b>은 대량 배포·전도/행사 선물용, <b>고급형 사각 메탈(45×60mm)</b>은 반영구 차량 거치용으로 추천합니다.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6 px-4">
+    우리아파트 안심신도 (woorishindo.com) · 문의: 062-952-4150 / 010-2286-4150
+  </footer>
+
+  <script>
+    function qrSvg(color) {
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" fill="#ffffff" rx="6"/>
+          <rect x="8" y="8" width="26" height="26" fill="none" stroke="${color}" stroke-width="5"/>
+          <rect x="15" y="15" width="12" height="12" fill="${color}"/>
+          <rect x="66" y="8" width="26" height="26" fill="none" stroke="${color}" stroke-width="5"/>
+          <rect x="73" y="15" width="12" height="12" fill="${color}"/>
+          <rect x="8" y="66" width="26" height="26" fill="none" stroke="${color}" stroke-width="5"/>
+          <rect x="15" y="73" width="12" height="12" fill="${color}"/>
+          <rect x="42" y="12" width="6" height="6" fill="${color}"/>
+          <rect x="52" y="18" width="6" height="10" fill="${color}"/>
+          <rect x="42" y="34" width="14" height="6" fill="${color}"/>
+          <rect x="12" y="44" width="10" height="6" fill="${color}"/>
+          <rect x="28" y="42" width="6" height="14" fill="${color}"/>
+          <rect x="44" y="46" width="12" height="12" fill="${color}"/>
+          <rect x="64" y="42" width="8" height="8" fill="${color}"/>
+          <rect x="78" y="46" width="12" height="6" fill="${color}"/>
+          <rect x="42" y="66" width="8" height="8" fill="${color}"/>
+          <rect x="56" y="64" width="10" height="6" fill="${color}"/>
+          <rect x="72" y="66" width="18" height="6" fill="${color}"/>
+          <rect x="48" y="80" width="14" height="10" fill="${color}"/>
+          <rect x="70" y="78" width="10" height="12" fill="${color}"/>
+          <rect x="84" y="82" width="8" height="8" fill="${color}"/>
+        </svg>
+      `;
+    }
+
+    const SAMPLES = [
+      {
+        title: '1. 교회 전용 QR 샘플',
+        badge: '교회',
+        badgeCls: 'bg-blue-100 text-blue-700',
+        org: '은혜중앙교회',
+        icon: '✝️',
+        accent: '#1d4ed8',
+        ringCls: 'border-blue-600',
+        metalAccent: 'text-sky-300 border-sky-400/40',
+        sub: '주일 주차 안심연락 · 모바일 주보'
+      },
+      {
+        title: '2. 성당 전용 QR 샘플',
+        badge: '성당',
+        badgeCls: 'bg-purple-100 text-purple-700',
+        org: '명동성당',
+        icon: '⛪',
+        accent: '#7e22ce',
+        ringCls: 'border-purple-600',
+        metalAccent: 'text-purple-300 border-purple-400/40',
+        sub: '미사 주차 안심연락 · 본당 주보'
+      },
+      {
+        title: '3. 사찰 전용 QR 샘플',
+        badge: '사찰',
+        badgeCls: 'bg-amber-100 text-amber-800',
+        org: '봉은사',
+        icon: '☸️',
+        accent: '#b45309',
+        ringCls: 'border-amber-600',
+        metalAccent: 'text-amber-300 border-amber-400/40',
+        sub: '법회 주차 안심연락 · 사찰 소식'
+      }
+    ];
+
+    document.getElementById('samplesContainer').innerHTML = SAMPLES.map(s => `
+      <section class="bg-white rounded-3xl border border-slate-200 p-6 md:p-8 space-y-6">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-xl font-extrabold text-slate-900">${s.icon} ${s.title}</h2>
+          <span class="text-xs font-bold px-3 py-1 rounded-full ${s.badgeCls}">${s.badge} 맞춤 제작</span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <!-- 일반형 원형 (60mm) -->
+          <div class="flex flex-col items-center p-6 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 mb-4">일반형 · 원형 스티커 (60mm · 장당 400원)</span>
+            <div class="round-sticker w-56 h-56 rounded-full border-4 ${s.ringCls} flex flex-col items-center justify-center p-5 text-center">
+              <div class="text-[11px] font-extrabold text-slate-600">${s.icon} ${s.org}</div>
+              <div class="w-24 h-24 my-2 p-1 rounded-xl border border-slate-200 bg-white">${qrSvg(s.accent)}</div>
+              <div class="text-xs font-extrabold text-slate-900">안심주차 QR</div>
+              <div class="text-[10px] font-bold text-slate-500">010 개인번호 비공개</div>
+            </div>
+            <div class="text-xs text-slate-500 mt-4 font-semibold">300장 12만 / 600장 24만 / 1,100장 44만 (VAT 별도)</div>
+          </div>
+
+          <!-- 고급형 사각형 메탈 (45x60mm) -->
+          <div class="flex flex-col items-center p-6 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-900 text-white mb-4">고급형 · 사각 메탈 (45×60mm · 장당 800원)</span>
+            <div class="metal-card w-48 h-64 rounded-2xl border ${s.metalAccent} p-4 flex flex-col items-center justify-between text-center text-white">
+              <div>
+                <div class="text-xs font-extrabold tracking-wide ${s.metalAccent.split(' ')[0]}">${s.icon} ${s.org}</div>
+                <div class="text-[10px] text-slate-300 mt-0.5">${s.sub}</div>
+              </div>
+              <div class="w-28 h-28 p-1.5 rounded-xl bg-white shadow">${qrSvg('#0f172a')}</div>
+              <div>
+                <div class="text-xs font-extrabold tracking-wider">SAFE PARKING QR</div>
+                <div class="text-[10px] text-slate-300 mt-0.5">카메라로 비춰 안심연락</div>
+              </div>
+            </div>
+            <div class="text-xs text-slate-500 mt-4 font-semibold">300장 24만 / 600장 48만 / 1,100장 88만 (VAT 별도)</div>
+          </div>
+        </div>
+      </section>
+    `).join('');
+  </script>
+</body>
+</html>
