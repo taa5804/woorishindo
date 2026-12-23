@@ -11,7 +11,7 @@
 
     .stage {
       position: relative;
-      padding: 24px 12px;
+      padding: 20px 12px;
       border-radius: 16px;
       background: linear-gradient(155deg, #2b3545 0%, #161d29 60%, #0f141d 100%);
       display: flex;
@@ -28,11 +28,11 @@
       pointer-events: none;
     }
 
-    /* 1. 일반형: 60mm 2중 원형 배면스티커 (정품 SVG 곡선 텍스트) */
+    /* 1. 일반형: 60mm 2중 원형 배면스티커 (마트 원형 SVG) */
     .circle-wrap {
       position: relative;
-      width: 248px;
-      height: 248px;
+      width: 244px;
+      height: 244px;
       border-radius: 50%;
       box-shadow: 0 16px 34px rgba(0,0,0,0.55);
       overflow: hidden;
@@ -50,10 +50,10 @@
       border: 1px solid rgba(15,23,42,0.08);
     }
 
-    /* 2. 고급형: 45×60mm 사각 메탈 실버/블랙 헤어라인 · 4면 라운딩 */
+    /* 2. 고급형: 45×60mm 사각 메탈 실버/블랙 헤어라인 */
     .qr-card-34 {
       position: relative;
-      width: 190px;
+      width: 186px;
       aspect-ratio: 3/4;
       border-radius: 18px;
       overflow: hidden;
@@ -94,12 +94,12 @@
     .qr-c-sub { font-size: 8.5px; font-weight: 800; opacity: 0.85; margin-top: 5px; letter-spacing: -0.2px; }
     .qr-c-body { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 0; }
     .qr-c-qrbox { background: #ffffff; padding: 7px; border-radius: 11px; border: 1px solid rgba(15,23,42,0.1); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.14); }
-    .qr-c-footer { position: relative; z-index: 1; text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; font-weight: 800; letter-spacing: 1.1px; opacity: 0.7; }
+    .qr-c-footer { position: relative; z-index: 1; text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8.5px; font-weight: 800; letter-spacing: 1.1px; opacity: 0.78; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
       <div class="flex items-center gap-3">
         <a href="/" class="text-sm font-bold text-slate-600 hover:text-slate-900">← 메인 화면으로</a>
         <span class="text-base font-extrabold text-slate-900">안심주차 QR 카드 실물 샘플</span>
@@ -112,13 +112,23 @@
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8 flex-1 w-full">
-    <div id="samplesContainer" class="space-y-8"></div>
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6 flex-1 w-full">
+    <!-- 종교별 샘플 선택 탭 (한 화면에 카드 + 등록/사용방법이 바로 보이도록 배치) -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
+      <div class="flex gap-2">
+        <button onclick="setOrg('ch')" id="tab-ch" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-blue-700 text-white">✝️ 교회 (은혜중앙교회)</button>
+        <button onclick="setOrg('ca')" id="tab-ca" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700">⛪ 성당 (명동성당)</button>
+        <button onclick="setOrg('tp')" id="tab-tp" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700">☸️ 사찰 (봉은사)</button>
+      </div>
+      <span class="text-xs font-bold text-slate-500">300장 · 600장 · 1,100장 정찰제 (VAT 별도)</span>
+    </div>
 
-    <!-- 하단: 등록방법 및 사용방법 -->
+    <div id="samplesContainer"></div>
+
+    <!-- 하단: 등록방법 및 사용방법 (한눈에 바로 보이도록 배치) -->
     <section class="grid md:grid-cols-2 gap-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6">
-        <h2 class="text-base font-extrabold text-slate-900 mb-3">📋 차주 등록 방법 (최초 1회 · 10초 완료)</h2>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5">
+        <h2 class="text-base font-extrabold text-slate-900 mb-2.5">📋 QR 등록 방법 (최초 1회 · 10초 완료)</h2>
         <div class="text-sm text-slate-700 leading-relaxed space-y-1.5">
           <div>1. 스마트폰 기본 카메라로 카드 앞면 <b>안심주차 QR</b> 스캔</div>
           <div>2. 성함 및 휴대폰 번호 입력 후 <b>[등록하기]</b> 터치 (010 번호 외부 비노출)</div>
@@ -127,8 +137,8 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-6">
-        <h2 class="text-base font-extrabold text-slate-900 mb-3">🚗 차량이동 호출 사용 방법</h2>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5">
+        <h2 class="text-base font-extrabold text-slate-900 mb-2.5">🚗 QR 사용 방법 (이중주차 · 안심호출)</h2>
         <div class="text-sm text-slate-700 leading-relaxed space-y-1.5">
           <div>1. 이중주차된 차량의 <b>안심주차 QR</b>을 카메라로 스캔</div>
           <div>2. 호출자 번호 입력 후 <b>[차량이동요청]</b> 터치 → 차주 폰에 즉시 알림</div>
@@ -139,12 +149,13 @@
     </section>
   </main>
 
-  <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6 px-4">
+  <footer class="bg-slate-900 text-slate-400 text-xs text-center py-5 px-4">
     우리아파트 안심신도 (woorishindo.com) · 문의: 062-952-4150 / 010-2286-4150
   </footer>
 
   <script>
     let currentTheme = 'silver';
+    let currentOrg = 'ch';
 
     function qrSvg(sizeCls) {
       return `
@@ -174,11 +185,21 @@
       `;
     }
 
-    const SAMPLES = [
-      { id: 'ch', title: '1. 교회 샘플', org: '은혜중앙교회', code: 'NO. CH-0001', color: '#1d4ed8' },
-      { id: 'ca', title: '2. 성당 샘플', org: '명동성당', code: 'NO. CA-0001', color: '#7e22ce' },
-      { id: 'tp', title: '3. 사찰 샘플', org: '봉은사', code: 'NO. TP-0001', color: '#b45309' }
-    ];
+    const SAMPLES = {
+      ch: { id: 'ch', title: '교회 전용 샘플', org: '은혜중앙교회', code: 'NO. CH-0001', color: '#1d4ed8', tabCls: 'bg-blue-700 text-white' },
+      ca: { id: 'ca', title: '성당 전용 샘플', org: '명동성당', code: 'NO. CA-0001', color: '#7e22ce', tabCls: 'bg-purple-700 text-white' },
+      tp: { id: 'tp', title: '사찰 전용 샘플', org: '봉은사', code: 'NO. TP-0001', color: '#b45309', tabCls: 'bg-amber-700 text-white' }
+    };
+
+    function setOrg(id) {
+      currentOrg = id;
+      ['ch', 'ca', 'tp'].forEach(k => {
+        document.getElementById('tab-' + k).className = k === id
+          ? `px-4 py-2 rounded-xl text-xs font-extrabold ${SAMPLES[k].tabCls}`
+          : 'px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700';
+      });
+      renderSamples();
+    }
 
     function setTheme(theme) {
       currentTheme = theme;
@@ -192,15 +213,12 @@
     }
 
     function renderSamples() {
+      const s = SAMPLES[currentOrg];
       const themeCls = currentTheme === 'black' ? 'theme-black' : 'theme-silver';
-      document.getElementById('samplesContainer').innerHTML = SAMPLES.map(s => `
-        <section class="bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
-          <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-3">
-            <h2 class="text-lg font-extrabold text-slate-900">${s.title} (${s.org})</h2>
-            <span class="text-xs font-bold text-slate-500">300장 · 600장 · 1,100장 정찰제 (VAT 별도)</span>
-          </div>
+      document.getElementById('samplesContainer').innerHTML = `
+        <section class="bg-white rounded-2xl border border-slate-200 p-6">
           <div class="grid md:grid-cols-2 gap-6">
-            <!-- 1. 일반형: 60mm 2중 원형 배면스티커 (SVG) -->
+            <!-- 1. 일반형: 60mm 2중 원형 배면스티커 -->
             <div class="flex flex-col items-center">
               <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-800 mb-3">일반형 · 60mm 2중 원형 배면스티커 (장당 400원)</span>
               <div class="stage w-full">
@@ -208,7 +226,7 @@
                   <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                       <path id="topArc_${s.id}" d="M 17,150 A 133,133 0 0,1 283,150" />
-                      <path id="botArc_${s.id}" d="M 15,150 A 135,135 0 0,0 285,150" />
+                      <path id="botArc_${s.id}" d="M 17,150 A 133,133 0 0,0 283,150" />
                       <clipPath id="innerClip_${s.id}"><circle cx="150" cy="150" r="118" /></clipPath>
                     </defs>
                     <circle cx="150" cy="150" r="149" fill="${s.color}" stroke="#ffffff" stroke-width="2" />
@@ -221,7 +239,7 @@
                     </text>
                     <text x="150" y="79" text-anchor="middle" fill="${s.color}" font-size="19" font-weight="900" font-family="Pretendard, sans-serif">차량이동 요청QR</text>
                     <text x="150" y="226" text-anchor="middle" fill="#334155" font-size="9.8" font-weight="800" font-family="Pretendard, sans-serif">차량이동 요청시 QR을 스캔해 주세요</text>
-                    <text fill="rgba(255,255,255,0.95)" font-size="10.5" font-weight="800" letter-spacing="1.2" dominant-baseline="middle" font-family="monospace">
+                    <text fill="#ffffff" font-size="11" font-weight="800" letter-spacing="1.2" dominant-baseline="middle" font-family="monospace">
                       <textPath href="#botArc_${s.id}" startOffset="50%" text-anchor="middle">${s.code}</textPath>
                     </text>
                   </svg>
@@ -251,7 +269,7 @@
             </div>
           </div>
         </section>
-      `).join('');
+      `;
     }
 
     renderSamples();
